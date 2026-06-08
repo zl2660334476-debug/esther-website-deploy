@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 教育内容产品化 — 张琳作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Caveat:wght@400;600&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Huiwen Mincho';
+  src: url('../HuiwenMincho.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============ RESET & BASE ============ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  color: #1a1a1a;
+  background: #fefcf6;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+::selection { background: #F4D758; color: #1a1a1a; }
+
+/* ============ LAYOUT ============ */
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ============ TOP NAV ============ */
+.top-nav {
+  padding: 1rem 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.top-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #888;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.top-nav a:hover { color: #1a1a1a; }
+
+/* ============ HEADER ============ */
+.case-header {
+  margin-bottom: 3rem;
+}
+.case-header h1 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+.case-header .subtitle {
+  font-size: 1.05rem;
+  color: #555;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.case-tag {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: rgba(43, 127, 216, 0.1);
+  color: #2B7FD8;
+  border: 1px solid rgba(43, 127, 216, 0.2);
+}
+
+/* ============ DATA CARDS ============ */
+.data-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+@media (max-width: 640px) {
+  .data-cards { grid-template-columns: 1fr; }
+}
+.data-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.data-card .big-num {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: #2B7FD8;
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+.data-card .small-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 0.25rem;
+}
+.data-card .desc {
+  font-size: 0.75rem;
+  color: #999;
+  line-height: 1.4;
+}
+
+/* ============ SECTIONS ============ */
+.section {
+  margin-bottom: 3rem;
+}
+.section h2 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+  color: #1a1a1a;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #F4D758;
+  display: inline-block;
+}
+.section h3 {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  color: #1a1a1a;
+}
+.section p {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+}
+
+/* ============ METHOD SUBSECTIONS ============ */
+.method-block {
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid rgba(43, 127, 216, 0.25);
+}
+
+/* ============ DECISION CARDS ============ */
+.decision-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+}
+.decision-card .decision-title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #1a1a1a;
+}
+.decision-card .decision-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #F7A946;
+  margin-bottom: 0.5rem;
+}
+.decision-card p {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.65;
+  margin-bottom: 0.4rem;
+}
+
+/* ============ RESULTS ============ */
+.results-list {
+  list-style: none;
+  padding: 0;
+}
+.results-list li {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.6;
+  padding: 0.3rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+.results-list li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: #F4D758;
+  font-size: 0.7rem;
+  top: 0.45rem;
+}
+
+/* ============ IMAGE GRID ============ */
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 540px) {
+  .image-grid { grid-template-columns: 1fr; }
+}
+.image-grid img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.08);
+  display: block;
+}
+.image-placeholder {
+  aspect-ratio: 16/10;
+  border-radius: 12px;
+  background: #f0ebe3;
+  border: 2px dashed #d4c4a8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b8a890;
+  font-size: 0.85rem;
+}
+
+/* ============ EXTERNAL LINKS ============ */
+.link-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 2px solid #2B7FD8;
+  color: #2B7FD8;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.btn-outline:hover {
+  background: #2B7FD8;
+  color: #fff;
+}
+
+/* ============ BOTTOM NAV ============ */
+.bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+.bottom-nav a {
+  color: #888;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.bottom-nav a:hover { color: #1a1a1a; }
+.bottom-nav .bn-home {
+  font-weight: 600;
+  color: #2B7FD8;
+}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="../index.html">← 返回首页</a>
+</div>
+
+<div class="wrap">
+
+  <!-- ===== HEADER ===== -->
+  <header class="case-header">
+    <h1>AI 教育内容产品化项目</h1>
+    <p class="subtitle">两个月跑通"AI 工具链 + 内容产品化"商业闭环</p>
+    <div class="case-tags">
+      <span class="case-tag">📕 小红书</span>
+      <span class="case-tag">2026.4 – 2026.5</span>
+      <span class="case-tag">独立运营</span>
+      <span class="case-tag">AI 教育</span>
+    </div>
+  </header>
+
+  <!-- ===== DATA CARDS ===== -->
+  <div class="data-cards">
+    <div class="data-card">
+      <div class="big-num">22.6 万</div>
+      <div class="small-label">30 天曝光量</div>
+      <div class="desc">超过 99% 同类作者</div>
+    </div>
+    <div class="data-card">
+      <div class="big-num">285 笔</div>
+      <div class="small-label">累计付费成交</div>
+      <div class="desc">累计收入 ¥2500+</div>
+    </div>
+    <div class="data-card">
+      <div class="big-num">19%</div>
+      <div class="small-label">封面点击率</div>
+      <div class="desc">显著高于行业均值</div>
+    </div>
+  </div>
+
+  <!-- ===== PROJECT BACKGROUND ===== -->
+  <div class="section">
+    <h2>项目背景</h2>
+
+    <h3 style="font-weight:700;font-size:1.05rem;margin-bottom:0.5rem;">赛道选择：美术教资垂类</h3>
+    <p>选这个赛道是"领域熟悉度 + 数据验证"两步走的决策。</p>
+    <p>第一层：我本科学产品设计，对美术学科的内容体系、考试逻辑有天然的熟悉度，不是从零了解一个陌生领域。</p>
+    <p>第二层：动手之前先做了平台调研。小红书上"美术教资"相关搜索量稳定且竞争饱和度不高（头部账号内容质量参差，多为PDF堆砌而非结构化资料），加上考生95%为女性、与小红书核心用户画像高度重合。判断逻辑很直接：<strong>需求真实存在 + 供给有优化空间 + 平台-用户匹配度高 → 值得入场。</strong></p>
+
+    <h3 style="font-weight:700;font-size:1.05rem;margin-bottom:0.5rem;margin-top:1.5rem;">核心洞察</h3>
+    <p>考生的真正痛点，不是"资料不够"，而是"内容过载、不知从何学起"。</p>
+    <p>市面上的美术教资资料，要么是几百页的纸质书，要么是零散的微博/抖音笔记；考生需要的是<strong>结构化、可执行、有节奏的"减法型资料"</strong>。</p>
+
+    <h3 style="font-weight:700;font-size:1.05rem;margin-bottom:0.5rem;margin-top:1.5rem;">机会判断</h3>
+    <p>小红书是女性向 + 学习类内容的核心平台，与美术教资考生（95% 女性）高度匹配。平台搜索流量占比可观（本项目实际搜索占比 22%）。9.9 / 12.9 元的低客单价，适合小红书"种草即转化"的购买决策路径。</p>
+  </div>
+
+  <!-- ===== METHODOLOGY ===== -->
+  <div class="section">
+    <h2>产品方法论</h2>
+
+    <div class="method-block">
+      <h3>1. 内容侧：用 AI 做"减法"而非"加法"</h3>
+      <p><strong>主力工具：</strong>NotebookLM</p>
+      <p><strong>做法：</strong>把美术教资的全部考点喂给 NotebookLM，让它做主题聚合；提炼出"高频考点 → 中频考点 → 易错点"三层结构；把每一类结构化为可视化笔记（倒计时学习法、10 天冲刺等系列）。</p>
+      <p><strong>关键差异化：</strong>其他账号在"加资料"，我在"做减法"。考生买的不是"更多内容"，是"更少但更对的内容"。</p>
+    </div>
+
+    <div class="method-block">
+      <h3>2. 产品侧：分层定价 + 站内闭环</h3>
+      <p><strong>产品矩阵：</strong>2 天速通包（¥9.9，引流款 / 低决策门槛，45 件）| 10 天冲刺资料（¥12.9，主力款 / 转化主力，132 件）| 其他历史商品（~108 件）。</p>
+      <p><strong>定价逻辑：</strong>定价不是一步到位的，做了三次迭代。第一版 ¥5.9 — 上线第一周先定低价，核心目标不是赚钱，是验证"有没有人愿意为结构化资料付费"。结果有人买，说明需求真实，但单价太低覆盖不了时间成本。上调至 ¥9.9 — 验证需求存在后提价，同时观察转化率是否明显下降。结果转化率几乎没变，说明 ¥5.9→¥9.9 仍在用户心理价位之内。¥9.9 作为引流款固定下来。引入 ¥12.9 主力款 — 引流款跑通后，推出内容更丰富的"10天冲刺资料"作为主力转化SKU。¥12.9 vs ¥9.9 的价差只有 ¥3，用户感知是"多花3块钱多拿一整套冲刺方案"，决策成本极低，但客单价提升了30%。</p>
+      <p>核心定价逻辑：<strong>先验证付费意愿（¥5.9），再找心理价位上限（¥9.9），最后做SKU分层（¥9.9引流 + ¥12.9主力）。</strong></p>
+      <p><strong>渠道决策：</strong>全部在小红书站内购物车成交，不引流私域。优势：转化路径短（看笔记 → 直接下单）、信任成本低、平台背书。取舍：放弃私域复购，但保留了<strong>可复制、可标准化的"内容→产品"闭环</strong>。</p>
+    </div>
+
+    <div class="method-block">
+      <h3>3. 增长侧：数据驱动的内容迭代</h3>
+      <p><strong>核心漏斗：</strong>种草建信任 → 资料包曝光 → 笔记观看 → 站内付费。</p>
+      <p>说实话，是"倒推出来的"。一开始没有刻意设计漏斗。就是发笔记 → 有人问资料 → 挂个链接试试 → 真的有人买。</p>
+      <p>跑了一段时间回看数据，才发现路径已经自然形成了：用户先刷到"倒计时学习法"这类干货笔记建立信任 → 点进主页看到更多同类内容 → 看到商品卡片 → 下单。小红书的数据后台把这四步清晰地呈现了出来。</p>
+      <p>发现这个模式之后，才把它固化为可复制的漏斗：<strong>种草内容做曝光 → 资料包笔记做转化 → 主页做信任背书 → 购物车做成交。</strong>后续的选题和内容排期都围绕这个漏斗来做，不再凭感觉发笔记。</p>
+      <p><strong>流量结构（近 30 天）：</strong>首页推荐 44% — 主战场，靠"标题 + 封面"博点击；搜索 22% — 长尾流量，靠"关键词埋点"获取精准用户；个人主页 17% — 老用户复看，说明账号定位清晰。</p>
+      <p><strong>反映出的核心策略：</strong>内容产品本身就是最好的获客资产 — 不靠 KOL 个人 IP、不靠粉丝积累（发布 30 天涨粉仅 12），靠<strong>单条内容的算法穿透力</strong>。</p>
+      <p style="margin-top:0.75rem;color:#666;">以上三步（内容+产品+增长）构成了项目的核心引擎，但它们有一个共同瓶颈——每篇笔记都需要我手动拆解爆款、判断选题、撰写文案。如果能把这套方法论编码为一个 AI 工作流，等于把"人"的经验变成了"系统"的能力。于是有了下面的第4步。</p>
+    </div>
+
+    <div class="method-block">
+      <h3>4. 工具侧：AI 工作流产品化（灵感拆解助手 Bot）</h3>
+      <p><strong>背景：</strong>两个月跑通闭环后，我意识到一个瓶颈——内容生产依赖"我手动分析爆款 → 拆解 → 仿写"，效率天花板就是我的个人时间。如果能把这个分析流程产品化为一个 AI Bot，等于把方法论变成了可复用的工具。</p>
+      <p><strong>方案：</strong>在字节旗下的 AI Bot 平台 Coze（扣子）上搭建了"灵感拆解助手"，把两个月中沉淀的选题方法论编码为七步工作流。Bot 集成了联网搜索插件，可实时抓取近期美术教资话题趋势。</p>
+      <p style="margin-top:0.75rem;"><strong>七步工作流：</strong></p>
+      <p>① <strong>爆款逻辑拆解</strong> — 拆标题钩子、内容结构、击中需求、提炼可复用框架</p>
+      <p>② <strong>知识定位</strong> — 先确认知识板块锚点（中外美术史/技法/教案等8个板块），再定选题</p>
+      <p>③ <strong>选题方向 + 联网搜索</strong> — 基于知识板块搜索近期话题趋势，生成5-8条选题参考</p>
+      <p>④ <strong>内容总结</strong> — 格式化输出核心观点、亮点、用户需求推测，供 NotebookLM 归档</p>
+      <p>⑤ <strong>原创文案生成</strong> — 结合框架+知识板块+选题方向+个人经验，生成口语化小红书文案</p>
+      <p>⑥ <strong>知识配图提示词</strong> — 生成学术知识图谱/考纲图表提示词（禁止泛学习氛围图）</p>
+      <p>⑦ <strong>选题归档</strong> — 记录选题方向+知识板块+日期，建议差异化方向避免重复</p>
+      <p style="margin-top:0.75rem;"><strong>设计决策：</strong></p>
+      <p>· <strong>知识先于选题：</strong>传统AI写作先定标题再填内容。我把知识板块前置到第二步——先确认讲"中外美术史"还是"绘画技法"，再搜热词定选题。这样不会为了蹭热点而丢失专业深度。</p>
+      <p>· <strong>禁用泛学习场景图：</strong>第六步配图加了硬规则——禁止书桌/笔记本/咖啡/日历这些小红书同质化严重的画面，强制输出考纲知识图谱、分值占比图、考点分布图等学术可视化内容。</p>
+      <p>· <strong>每步确认机制：</strong>不追求"一键出稿"，保留七步逐一确认的交互——因为选题决策需要人的判断，AI 只做信息处理和框架输出。</p>
+      <p style="margin-top:0.75rem;"><strong>工具链：</strong>Coze（Bot搭建+工作流编排）+ 联网搜索插件（实时话题抓取）+ NotebookLM（知识点归档）。辅助工具：Playwright 浏览器脚本（小红书链接内容抓取，解决平台反爬问题）。</p>
+      <p><strong>项目价值：</strong>这个 Bot 把"两个月跑出来的直觉"变成了"可复用的系统"。即使我不再运营美术教资账号，这套方法论可以通过 Bot 的形式被其他内容创作者复用——这是从"做内容"到"做工具"的思维跃迁。</p>
+    </div>
+  </div>
+
+  <!-- ===== KEY DECISIONS ===== -->
+  <div class="section">
+    <h2>关键决策</h2>
+
+    <div class="decision-card">
+      <div class="decision-label">决策一</div>
+      <div class="decision-title">不做"全"，做"减法"（选题收敛）</div>
+      <p><strong>我的思考：</strong>刚起步时我也犯过贪多的毛病——面面俱到地覆盖教育学、心理学、专业技能所有板块。数据很快给了反馈：内容越"全"的笔记，互动越低。翻了后台数据后发现一个规律：越是聚焦单一痛点的笔记，点击率和转化率越高。于是果断收窄选题，只打"面试试讲技巧"和"高频考点速记"两个方向，其他全部砍掉。</p>
+      <p><strong>结果：</strong>这个决策之后，笔记的平均点击率从不到10%提升到了19%。产品思维的体现：不是用户需要什么就给什么，而是帮用户决定"你现在最需要什么"。</p>
+    </div>
+
+    <div class="decision-card">
+      <div class="decision-label">决策二</div>
+      <div class="decision-title">SKU拆分——2天速通包 vs 10天冲刺（产品分层）</div>
+      <p><strong>我的思考：</strong>最早只有一个产品：把所有资料打包成一份。问题有两个：①单价高（¥19.9）决策门槛高；②用户场景不对——有的考生只剩2天临时抱佛脚，有的是提前1个月备考，同一份产品满足不了两类人。于是拆成两个SKU：2天速通包（¥9.9，极简版，只保留最高频的考点）和10天冲刺资料（¥12.9，完整版，含每日学习计划和练习题）。</p>
+      <p><strong>结果：</strong>低价引流款降低首次购买门槛，买过¥9.9的用户有约15%会回来买¥12.9。产品思维的体现：不是产品越多越好，是每个SKU对应一个明确的用户场景。</p>
+    </div>
+  </div>
+
+  <!-- ===== RESULTS & REFLECTION ===== -->
+  <div class="section">
+    <h2>结果与反思</h2>
+    <ul class="results-list">
+      <li>30 天曝光 22.6 万，超过 99% 同类作者</li>
+      <li>累计成交 285 笔、收入 ¥2500+</li>
+      <li>跑通完整的"AI 工具链 → 内容生产 → 站内转化"闭环</li>
+    </ul>
+    <p style="margin-top:1rem;"><strong>反思与方法论沉淀：</strong></p>
+    <p>这个项目对我最大的价值，不是赚到了 ¥2500，而是验证了一套<strong>可复制的方法论</strong>：</p>
+    <p>1. <strong>AI 工具不是用来"生产更多内容"，是用来"理解用户、做对的内容"</strong> — NotebookLM 的真正价值不是写笔记，是帮我看清考点的结构。</p>
+    <p>2. <strong>产品思维 &gt; 流量思维</strong> — 90% 的小红书账号在追求"涨粉"，但订单数和粉丝数无关。我 30 天只涨了 12 个粉，但卖了 285 单。</p>
+    <p>3. <strong>小客单价 + 高频低决策 = 内容产品化的最优解</strong> — ¥9.9 / ¥12.9 的产品，用户决策时间不超过 30 秒，内容本身就是销售页。</p>
+    <p><strong>这套方法论可以复制到：</strong>任何"知识标准化程度高 + 用户高频小决策"的赛道（考证、技能学习、工具教程等）。</p>
+  </div>
+
+  <!-- ===== IMAGE GALLERY ===== -->
+  <div class="section">
+    <h2>素材展示</h2>
+    <div class="image-grid">
+      <img src="../assets/images/xiaohongshu/8c1a6d2405bbabc023a3058c5a91d958.jpg" alt="小红书数据" loading="lazy">
+      <img src="../assets/images/xiaohongshu/cbb69ceb4cb8ab36df0c3356b3a48bc2.jpg" alt="小红书数据" loading="lazy">
+      <img src="../assets/images/xiaohongshu/6f791ce215626a362ab2c1697a29abca.jpg" alt="小红书数据" loading="lazy">
+      <img src="../assets/images/xiaohongshu/6afb4b23bdf9de4c04813e0af4b60d99.jpg" alt="小红书数据" loading="lazy">
+      <img src="../assets/images/xiaohongshu/e1fcb0cedb54bdcb365dfc1f4a98c635.jpg" alt="小红书数据" loading="lazy">
+      <img src="../assets/images/xiaohongshu/e9e01d72e54c2f44b1d19e10a768421c.jpg" alt="小红书数据" loading="lazy">
+    </div>
+  </div>
+
+  <!-- ===== EXTERNAL LINKS ===== -->
+  <div class="section">
+    <h2>外部链接</h2>
+    <div class="link-buttons">
+      <a href="https://www.xiaohongshu.com/user/profile/62738b290000000021029b58" class="btn-outline" target="_blank" rel="noopener">📕 查看小红书账号</a>
+      <a href="https://www.coze.cn/store/agent/7644034093525205030?bot_id=true" class="btn-outline" target="_blank" rel="noopener">🤖 体验灵感拆解助手 Bot</a>
+    </div>
+  </div>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <div class="bottom-nav">
+    <a href="#" style="color:#ccc;pointer-events:none;">← 上一个案例</a>
+    <a href="../index.html" class="bn-home">返回首页</a>
+    <a href="#" style="color:#ccc;pointer-events:none;">下一个案例 →</a>
+  </div>
+
+</div>
+
+</body>
+</html>

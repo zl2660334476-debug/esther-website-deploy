@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老年数字化认知评估训练系统 — 张琳作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Caveat:wght@400;600&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Huiwen Mincho';
+  src: url('../HuiwenMincho.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============ RESET & BASE ============ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  color: #1a1a1a;
+  background: #fefcf6;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+::selection { background: #F4D758; color: #1a1a1a; }
+
+/* ============ LAYOUT ============ */
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ============ TOP NAV ============ */
+.top-nav {
+  padding: 1rem 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.top-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #888;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.top-nav a:hover { color: #1a1a1a; }
+
+/* ============ HEADER ============ */
+.case-header { margin-bottom: 3rem; }
+.case-header h1 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+.case-header .subtitle {
+  font-size: 1.05rem;
+  color: #555;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.case-tag {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: rgba(30, 90, 154, 0.1);
+  color: #1E5A9A;
+  border: 1px solid rgba(30, 90, 154, 0.2);
+}
+
+/* ============ DATA CARDS ============ */
+.data-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+@media (max-width: 640px) {
+  .data-cards { grid-template-columns: 1fr; }
+}
+.data-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.data-card .big-num {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: #1E5A9A;
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+.data-card .small-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 0.25rem;
+}
+.data-card .desc {
+  font-size: 0.75rem;
+  color: #999;
+  line-height: 1.4;
+}
+
+/* ============ SECTIONS ============ */
+.section { margin-bottom: 3rem; }
+.section h2 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+  color: #1a1a1a;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #F9A825;
+  display: inline-block;
+}
+.section h3 {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  color: #1a1a1a;
+  margin-top: 1.5rem;
+}
+.section p {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+}
+
+/* ============ DECISION CARDS ============ */
+.decision-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+}
+.decision-card .decision-title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #1a1a1a;
+}
+.decision-card .decision-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #F9A825;
+  margin-bottom: 0.5rem;
+}
+.decision-card p {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.65;
+  margin-bottom: 0.4rem;
+}
+.decision-card .insight-block {
+  margin-top: 0.8rem;
+  padding: 0.8rem 1rem;
+  background: rgba(249, 168, 37, 0.08);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: #6b5a30;
+  line-height: 1.6;
+  border-left: 3px solid #F9A825;
+}
+
+/* ============ TABLE ============ */
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  margin-top: 0.5rem;
+}
+.task-table th, .task-table td {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(0,0,0,0.08);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.task-table th {
+  background: rgba(30,90,154,0.06);
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #555;
+}
+.task-table td:first-child { font-weight: 600; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .task-table { font-size: 0.72rem; }
+  .task-table th, .task-table td { padding: 0.5rem; }
+}
+
+/* ============ PRINCIPLE LIST ============ */
+.principle-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+.principle-list li {
+  font-size: 0.93rem;
+  color: #444;
+  line-height: 1.7;
+  padding: 0.35rem 0 0.35rem 1.8rem;
+  position: relative;
+}
+.principle-list li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: #F9A825;
+  font-size: 0.65rem;
+  top: 0.5rem;
+}
+
+/* ============ VISUAL SYSTEM BLOCK ============ */
+.visual-spec {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+@media (max-width: 640px) {
+  .visual-spec { grid-template-columns: 1fr; }
+}
+.visual-spec-item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.visual-spec-item h4 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1E5A9A;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.04em;
+}
+.visual-spec-item p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+.color-swatches {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.color-swatch {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* ============ IMAGE GRID ============ */
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 540px) {
+  .image-grid { grid-template-columns: 1fr; }
+}
+.image-grid img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.08);
+  display: block;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.image-grid img:hover {
+  transform: scale(1.02);
+}
+.image-caption {
+  font-size: 0.78rem;
+  color: #999;
+  text-align: center;
+  margin-top: 0.4rem;
+  margin-bottom: 0.8rem;
+}
+
+/* ============ BOTTOM NAV ============ */
+.bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+.bottom-nav a {
+  color: #888;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.bottom-nav a:hover { color: #1a1a1a; }
+.bottom-nav .bn-home {
+  font-weight: 600;
+  color: #1E5A9A;
+}
+
+/* ============ PRIVACY NOTICE ============ */
+.privacy-notice {
+  background: rgba(30,90,154,0.05);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(30,90,154,0.12);
+  font-size: 0.9rem;
+  color: #5a6a7a;
+  line-height: 1.7;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="../index.html">← 返回首页</a>
+</div>
+
+<div class="wrap">
+
+  <!-- ===== HEADER ===== -->
+  <header class="case-header">
+    <h1>老年数字化认知评估训练系统</h1>
+    <p class="subtitle">为社区与养老机构设计的 B 端认知健康一体化平台，覆盖筛查评估到康复训练全流程</p>
+    <div class="case-tags">
+      <span class="case-tag">💻 UI 设计</span>
+      <span class="case-tag">2024</span>
+      <span class="case-tag">实习项目 · 主负责 UI 设计</span>
+      <span class="case-tag">B 端 · 医疗健康</span>
+      <span class="case-tag">搭载眼动追踪硬件</span>
+    </div>
+  </header>
+
+  <!-- ===== 核心信息区 ===== -->
+  <div class="data-cards">
+    <div class="data-card">
+      <div class="big-num">8</div>
+      <div class="small-label">大模块</div>
+      <div class="desc">注意力 / 执行 / 记忆 / 计算 等</div>
+    </div>
+    <div class="data-card">
+      <div class="big-num">15+</div>
+      <div class="small-label">训练场景</div>
+      <div class="desc">从 Stroop 到迷宫到眼跳追踪</div>
+    </div>
+    <div class="data-card">
+      <div class="big-num">软硬</div>
+      <div class="small-label">结合</div>
+      <div class="desc">屏幕 + 眼动追踪设备一体化</div>
+    </div>
+  </div>
+
+  <!-- ===== 项目背景 ===== -->
+  <div class="section">
+    <h2>项目背景</h2>
+    <p><strong>为什么需要这样一个系统？</strong></p>
+    <p>中国正快速进入深度老龄化社会，认知障碍（MCI、轻度阿尔茨海默）的<strong>早期筛查与干预</strong>成为社区与养老机构的刚需。但实际场景中，机构面对的是两个矛盾的需求：</p>
+    <p>• <strong>机构的诉求：</strong>需要专业、标准化、可量化的认知能力评估工具</p>
+    <p>• <strong>老年用户的现实：</strong>视力衰退、操作迟缓、对复杂界面恐惧、识字不一定流畅</p>
+    <p>市面上现有的医疗类认知系统，大多沿用<strong>纯医生工作站的设计逻辑</strong>——信息密度高、术语多、缺乏对老年人交互特征的关怀。</p>
+    <p>我们要做的是：<strong>一个工作人员能熟练操作、老年人能轻松完成的系统</strong>。</p>
+  </div>
+
+  <!-- ===== 设计挑战与决策 ===== -->
+  <div class="section">
+    <h2>设计挑战与决策</h2>
+
+    <!-- 挑战 1 -->
+    <h3>挑战 1：双重用户体验的平衡</h3>
+    <div class="decision-card">
+      <div class="decision-label">问题</div>
+      <div class="decision-title">一个屏幕，两类用户</div>
+      <p>工作人员需要看到详细数据，老年人需要看到大字大按钮。两种需求在同一块屏幕上存在冲突。</p>
+      <div class="decision-label" style="margin-top:1rem;">解决</div>
+      <div class="decision-title">"操作区"与"测试区"的视觉分离</div>
+      <p>• 屏幕左侧固定为「操作员信息栏」（用户 ID、姓名、性别、年龄、身高、体重 + 功能测试 / 生成报告 / 返回）— 字号常规、信息密度高</p>
+      <p>• 屏幕中央为「老年用户测试区」— 字号显著放大、按钮间距宽、对比度强、单次只显示一个任务</p>
+      <div class="insight-block">这是这个项目最核心的设计判断：<strong>让一个屏幕同时服务两种使用心态</strong>。</div>
+    </div>
+
+    <!-- 挑战 2 -->
+    <h3>挑战 2：8 大认知模块如何"不让老人迷路"</h3>
+    <div class="decision-card">
+      <div class="decision-label">问题</div>
+      <div class="decision-title">功能广度等于操作复杂度</div>
+      <p>系统包含注意力、执行功能、推理功能、工作记忆、计算能力、视空间、语言功能、自由测试——任意一个模块下又有多个子任务。</p>
+      <div class="decision-label" style="margin-top:1rem;">解决</div>
+      <div class="decision-title">"卡片化主菜单 + 强引导退出"</div>
+      <p>• 8 大模块用 2 行 4 列大卡片呈现，每张卡片只有标题，没有图标干扰</p>
+      <p>• 所有页面右上角放置<strong>橙色"返回"按钮</strong>，颜色比其他元素都强，让"我能退出"这件事永远清晰</p>
+      <p>• 单页单任务，避免老年用户在多任务流中迷失</p>
+      <div class="insight-block">学到的事：<strong>老年用户的"路径清晰"比信息丰富度更重要</strong>。永远让他们知道"我在哪、我能回去"。</div>
+    </div>
+
+    <!-- 挑战 3 -->
+    <h3>挑战 3：认知训练任务的 UI 重写</h3>
+    <div class="decision-card">
+      <p>每一个认知任务都是一个独立的小 UI，我重新设计了 7 类核心任务的界面：</p>
+      <table class="task-table">
+        <thead>
+          <tr><th>任务类型</th><th>设计要点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Stroop 文字识别</td><td>文字颜色与字义对比的经典任务——用大字号 + 黑红强对比，弱化背景</td></tr>
+          <tr><td>数字方阵记忆</td><td>蓝色高亮当前需记忆位置，撤除时延迟 0.5 秒，符合老年认知节奏</td></tr>
+          <tr><td>数学计算键盘</td><td>仿手机数字键盘，但按钮放大到指尖肌肉记忆友好的尺寸</td></tr>
+          <tr><td>符号识别</td><td>大尺寸符号（∞ ☆ ≡ × △ ○）单屏单组，降低视觉扫描负担</td></tr>
+          <tr><td>迷宫推理</td><td>简化迷宫纹理，主路径用蓝色高亮</td></tr>
+          <tr><td>物品分类</td><td>真实物品高清图（气球/动物/食物）而非抽象图形，贴近生活经验</td></tr>
+          <tr><td>人体部位识别</td><td>人体轮廓 + 8 个编号热区，大热区降低误触</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem;"><strong>共同的设计原则：</strong></p>
+      <ul class="principle-list">
+        <li><strong>任务可视化降级</strong>——把临床范式翻译成生活语言（把"N-back"翻译成"数字方阵记忆"）</li>
+        <li><strong>反馈即时但温和</strong>——答题有对错反馈，但用音效 + 颜色提示，不用"❌""错误"等惩罚性词语</li>
+        <li><strong>单页单任务</strong>——屏幕上从不出现"下一题/上一题"按钮，由系统控制节奏</li>
+      </ul>
+    </div>
+
+    <!-- 挑战 4 -->
+    <h3>挑战 4：眼跳测试——软硬结合的 UI 处理</h3>
+    <div class="decision-card">
+      <div class="decision-label">问题</div>
+      <div class="decision-title">软硬结合的复杂任务，用户不应该感知"我在用一个复杂设备"</div>
+      <p>眼跳测试需要搭配专用的眼动追踪设备（屏幕上有真实硬件），完成视线校准 + 眼跳轨迹追踪。</p>
+      <div class="decision-label" style="margin-top:1rem;">解决</div>
+      <div class="decision-title">工业产品级的硬件操作，被包装成轻松小任务</div>
+      <p>• 屏幕左右两端放置<strong>粉色 / 绿色大圆</strong>作为视线锚点，降低视觉认知门槛</p>
+      <p>• 中央放置带"笑脸"的摄像头预览框，<strong>让设备拟人化，降低恐惧感</strong></p>
+      <p>• 控制按钮分级：「校准」→「正向眼跳 / 逆向眼跳」→「停止测试 / 生成报告」</p>
+      <p>• 实时显示「时间：90 秒 / 分数：0」，让用户对进度有感知</p>
+      <div class="insight-block">这是整个项目最特别的一个页面——<strong>我第一次为软硬结合的产品做 UI</strong>，学到了"硬件能力如何被界面温柔承接"。</div>
+    </div>
+  </div>
+
+  <!-- ===== 视觉系统 ===== -->
+  <div class="section">
+    <h2>视觉系统</h2>
+    <div class="visual-spec">
+      <div class="visual-spec-item">
+        <h4>🎨 主色 · 深蓝 #1E5A9A</h4>
+        <p>医疗类系统的可信度基础色</p>
+        <div class="color-swatches">
+          <div class="color-swatch" style="background:#1E5A9A;"></div>
+        </div>
+      </div>
+      <div class="visual-spec-item">
+        <h4>🟠 强调色 · 橙色 #F9A825</h4>
+        <p>用于"返回""开始""重要操作"，在大字号下视觉权重最高</p>
+        <div class="color-swatches">
+          <div class="color-swatch" style="background:#F9A825;"></div>
+        </div>
+      </div>
+      <div class="visual-spec-item">
+        <h4>🔤 字号系统</h4>
+        <p>操作员信息栏：14–16px（常规密度）<br>老年测试区主文字：36–60px（超大）<br>按钮内文字：24–32px</p>
+      </div>
+      <div class="visual-spec-item">
+        <h4>⬜ 留白原则</h4>
+        <p>老年测试区的留白比例<strong>比常规 B 端系统多 40%</strong>，牺牲信息密度换取认知减负。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 我的工作过程 ===== -->
+  <div class="section">
+    <h2>我的工作过程</h2>
+    <p><strong>项目周期：</strong>2024 年，公司实习期间</p>
+    <p><strong>我的角色：</strong>主负责 UI 设计</p>
+    <p><strong>协作：</strong></p>
+    <p>• 与产品经理对齐需求（8 大认知模块的逻辑）</p>
+    <p>• 与认知科学顾问对齐量表标准（Stroop / N-back 等经典范式的视觉规范）</p>
+    <p>• 与开发团队对齐交互可实现性（尤其是眼跳测试的硬件协作）</p>
+    <p><strong>我做了什么：</strong></p>
+    <p>• 系统级 UI 框架设计（登录 → 主菜单 → 模块 → 任务 → 报告 完整流程）</p>
+    <p>• 8 大模块 + 15+ 训练任务的独立 UI 设计</p>
+    <p>• 视觉系统规范（色彩、字号、留白、组件库）</p>
+    <p>• 与开发联调，确保实际产品与设计一致</p>
+  </div>
+
+  <!-- ===== 反思与收获 ===== -->
+  <div class="section">
+    <h2>反思与收获</h2>
+    <div class="decision-card">
+      <p><strong>1. B 端不等于"信息密度高"</strong></p>
+      <p>当 B 端产品的最终用户不是专业人士（而是老年人 + 工作人员），设计逻辑需要重新洗牌。</p>
+    </div>
+    <div class="decision-card">
+      <p><strong>2. 医疗类 UI 的边界感</strong></p>
+      <p>既要专业（让操作员信任），又要友好（让老人不怕）。这两者通过"分区设计"而非"风格妥协"来实现。</p>
+    </div>
+    <div class="decision-card">
+      <p><strong>3. 作为 UI 设计师，需要懂"用户的身体"</strong></p>
+      <p>老年人的视力、肌肉控制、反应速度，都是真实的物理约束。这次项目让我习惯了<strong>"先看用户能不能做到，再决定界面长什么样"</strong>。</p>
+    </div>
+    <div class="decision-card">
+      <p><strong>4. 软硬结合的设计责任</strong></p>
+      <p>眼跳测试让我第一次面对"屏幕 + 硬件"的交互整体设计。界面不只是软件的容器，它还是<strong>用户和硬件之间的翻译层</strong>。</p>
+    </div>
+  </div>
+
+  <!-- ===== 素材展示区 ===== -->
+  <div class="section">
+    <h2>界面展示</h2>
+    <p>系统共包含 8 大认知模块、15+ 训练任务，以下为完整 UI 设计稿（共 22 页）：</p>
+
+    <div class="image-grid" id="gallery">
+      <div>
+        <img src="../assets/images/cognitive-system/slide13.png" alt="系统主界面" loading="lazy">
+        <p class="image-caption">系统总览</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide14.png" alt="UI设计稿 02" loading="lazy">
+        <p class="image-caption">登录与患者管理</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide15.png" alt="UI设计稿 03" loading="lazy">
+        <p class="image-caption">主菜单 · 测试模块选择</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide16.png" alt="UI设计稿 04" loading="lazy">
+        <p class="image-caption">任务界面 ①</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide17.png" alt="UI设计稿 05" loading="lazy">
+        <p class="image-caption">任务界面 ②</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide18.png" alt="UI设计稿 06" loading="lazy">
+        <p class="image-caption">任务界面 ③</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide19.png" alt="UI设计稿 07" loading="lazy">
+        <p class="image-caption">任务界面 ④</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide20.png" alt="UI设计稿 08" loading="lazy">
+        <p class="image-caption">任务界面 ⑤</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide21.png" alt="UI设计稿 09" loading="lazy">
+        <p class="image-caption">任务界面 ⑥</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide22.png" alt="UI设计稿 10" loading="lazy">
+        <p class="image-caption">任务界面 ⑦</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide23.png" alt="UI设计稿 11" loading="lazy">
+        <p class="image-caption">任务界面 ⑧</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide24.png" alt="UI设计稿 12" loading="lazy">
+        <p class="image-caption">任务界面 ⑨</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide25.png" alt="UI设计稿 13" loading="lazy">
+        <p class="image-caption">任务界面 ⑩</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide26.png" alt="UI设计稿 14" loading="lazy">
+        <p class="image-caption">任务界面 ⑪</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide27.png" alt="UI设计稿 15" loading="lazy">
+        <p class="image-caption">任务界面 ⑫</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide28.png" alt="UI设计稿 16" loading="lazy">
+        <p class="image-caption">任务界面 ⑬</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide29.png" alt="UI设计稿 17" loading="lazy">
+        <p class="image-caption">任务界面 ⑭</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide30.png" alt="UI设计稿 18" loading="lazy">
+        <p class="image-caption">任务界面 ⑮</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide31.png" alt="UI设计稿 19" loading="lazy">
+        <p class="image-caption">任务界面 ⑯</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide32.png" alt="UI设计稿 20" loading="lazy">
+        <p class="image-caption">测试报告与数据统计</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide33.png" alt="UI设计稿 21" loading="lazy">
+        <p class="image-caption">界面总览 ①</p>
+      </div>
+      <div>
+        <img src="../assets/images/cognitive-system/slide34.png" alt="UI设计稿 22" loading="lazy">
+        <p class="image-caption">界面总览 ②</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 外部链接 ===== -->
+  <div class="section">
+    <h2>了解更多</h2>
+    <div class="privacy-notice">
+      本系统为某公司认知评估训练平台，2024 年完成 UI 设计。出于隐私与合规考虑，不提供公开访问链接，如需深入了解可在面试时演示。
+    </div>
+  </div>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <div class="bottom-nav">
+    <a href="xiaohongshu.html">← 上一个案例</a>
+    <a href="../index.html" class="bn-home">返回首页</a>
+    <a href="muse.html">下一个案例 →</a>
+  </div>
+
+</div>
+
+</body>
+</html>

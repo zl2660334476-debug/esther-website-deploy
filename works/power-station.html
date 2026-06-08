@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小型移动智慧储能电源 · 概念设计 — 张琳作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Caveat:wght@400;600&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Huiwen Mincho';
+  src: url('../HuiwenMincho.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  color: #1a1a1a;
+  background: #fefcf6;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+::selection { background: #F4D758; color: #1a1a1a; }
+
+.wrap { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+.top-nav { padding: 1rem 1.5rem; max-width: 900px; margin: 0 auto; }
+.top-nav a {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  color: #888; text-decoration: none; font-size: 0.85rem; font-weight: 500;
+  transition: color 0.2s;
+}
+.top-nav a:hover { color: #1a1a1a; }
+
+.case-header { margin-bottom: 3rem; }
+.case-header h1 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800;
+  letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.75rem;
+}
+.case-header .subtitle { font-size: 1.05rem; color: #555; margin-bottom: 1rem; line-height: 1.5; }
+.case-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.case-tag {
+  padding: 0.3rem 0.8rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em;
+  background: rgba(247, 169, 70, 0.12); color: #F7A946;
+  border: 1px solid rgba(247, 169, 70, 0.25);
+}
+
+.data-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 3rem; }
+@media (max-width: 640px) { .data-cards { grid-template-columns: 1fr; } }
+.data-card {
+  background: #fff; border-radius: 16px; padding: 1.5rem; text-align: center;
+  border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.data-card .big-num {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-weight: 900; font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: #F7A946; line-height: 1.1; margin-bottom: 0.3rem;
+}
+.data-card .small-label { font-size: 0.8rem; font-weight: 600; color: #1a1a1a; margin-bottom: 0.25rem; }
+.data-card .desc { font-size: 0.75rem; color: #999; line-height: 1.4; }
+
+.section { margin-bottom: 3rem; }
+.section h2 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em;
+  margin-bottom: 1rem; color: #1a1a1a;
+  padding-bottom: 0.5rem; border-bottom: 2px solid #F7A946; display: inline-block;
+}
+.section h3 { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; color: #1a1a1a; margin-top: 1.5rem; }
+.section p { font-size: 0.95rem; color: #444; line-height: 1.7; margin-bottom: 0.75rem; }
+
+.decision-card {
+  background: #fff; border-radius: 14px; padding: 1.5rem; margin-bottom: 1rem;
+  border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+}
+.decision-card .decision-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; color: #1a1a1a; }
+.decision-card .decision-label {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: #F7A946; margin-bottom: 0.5rem;
+}
+.decision-card p { font-size: 0.9rem; color: #555; line-height: 1.65; margin-bottom: 0.4rem; }
+
+.insight-block {
+  margin-top: 0.8rem; padding: 0.8rem 1rem;
+  background: rgba(247, 169, 70, 0.08); border-radius: 8px;
+  font-size: 0.88rem; color: #6b5a30; line-height: 1.6;
+  border-left: 3px solid #F7A946;
+}
+
+.compare-table {
+  width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0;
+}
+.compare-table th, .compare-table td {
+  padding: 0.7rem 0.8rem; border: 1px solid rgba(0,0,0,0.08);
+  text-align: left; vertical-align: top; line-height: 1.5;
+}
+.compare-table th { background: rgba(247,169,70,0.06); font-weight: 700; font-size: 0.78rem; color: #555; }
+.compare-table td:first-child { font-weight: 600; white-space: nowrap; }
+@media (max-width: 640px) {
+  .compare-table { font-size: 0.7rem; }
+  .compare-table th, .compare-table td { padding: 0.5rem; }
+}
+
+.workflow-step {
+  background: #fff; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 0.75rem;
+  border-left: 3px solid #F7A946; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.workflow-step .step-num { font-weight: 800; font-size: 0.75rem; color: #F7A946; margin-bottom: 0.3rem; }
+.workflow-step p { font-size: 0.88rem; margin-bottom: 0.2rem; color: #555; }
+
+.ai-judge-block {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;
+}
+@media (max-width: 640px) { .ai-judge-block { grid-template-columns: 1fr; } }
+.ai-judge-item {
+  border-radius: 12px; padding: 1.25rem;
+}
+.ai-judge-item.can { background: rgba(40,200,64,0.06); border: 1px solid rgba(40,200,64,0.15); }
+.ai-judge-item.cannot { background: rgba(255,95,87,0.05); border: 1px solid rgba(255,95,87,0.12); }
+.ai-judge-item h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; }
+.ai-judge-item.can h4 { color: #28c840; }
+.ai-judge-item.cannot h4 { color: #ff5f57; }
+.ai-judge-item p { font-size: 0.85rem; color: #555; margin-bottom: 0.3rem; line-height: 1.6; }
+
+.role-list { list-style: none; padding: 0; margin: 0.5rem 0; }
+.role-list li {
+  font-size: 0.93rem; color: #444; line-height: 1.7;
+  padding: 0.3rem 0 0.3rem 1.8rem; position: relative;
+}
+.role-list li::before {
+  content: '✦'; position: absolute; left: 0;
+  color: #F7A946; font-size: 0.65rem; top: 0.45rem;
+}
+
+.image-grid {
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.image-grid img {
+  width: 100%; border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.08); display: block;
+}
+
+.privacy-notice {
+  background: rgba(247,169,70,0.05); border-radius: 12px;
+  padding: 1.25rem 1.5rem; border: 1px solid rgba(247,169,70,0.12);
+  font-size: 0.9rem; color: #5a6a7a; line-height: 1.7; text-align: center;
+}
+
+.bottom-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(0,0,0,0.08);
+}
+.bottom-nav a { color: #888; text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+.bottom-nav a:hover { color: #1a1a1a; }
+.bottom-nav .bn-home { font-weight: 600; color: #F7A946; }
+
+.placeholder-row {
+  color: #b8a890; font-size: 0.85rem; text-align: center;
+  padding: 2rem; border: 2px dashed #d4c4a8; border-radius: 12px;
+}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="../index.html">← 返回首页</a>
+</div>
+
+<div class="wrap">
+
+  <!-- ===== HEADER ===== -->
+  <header class="case-header">
+    <h1>小型移动智慧储能电源 · 概念设计</h1>
+    <p class="subtitle">公司委托产学研项目 · 用国产 AI 工具加速工业设计，重塑工业产品的颜值与人群覆盖</p>
+    <div class="case-tags">
+      <span class="case-tag">🎨 产品设计</span>
+      <span class="case-tag">2024</span>
+      <span class="case-tag">产学研项目 · 主要设计者</span>
+      <span class="case-tag">AI 辅助工业设计</span>
+    </div>
+  </header>
+
+  <!-- ===== 核心信息区 ===== -->
+  <div class="data-cards">
+    <div class="data-card">
+      <div class="big-num">真实</div>
+      <div class="small-label">公司项目</div>
+      <div class="desc">公司委托学校产学研合作</div>
+    </div>
+    <div class="data-card">
+      <div class="big-num">AI+</div>
+      <div class="small-label">Rhino 双工具流</div>
+      <div class="desc">国产 AI 概念发散 + Rhino 精细化建模</div>
+    </div>
+    <div class="data-card">
+      <div class="big-num">1°</div>
+      <div class="small-label">电小型化</div>
+      <div class="desc">从工业大件到通用便携</div>
+    </div>
+  </div>
+
+  <!-- ===== 项目背景 ===== -->
+  <div class="section">
+    <h2>项目背景</h2>
+    <p><strong>这是一个由公司发起、委托学校承接的真实产品方向探索。</strong></p>
+    <p>公司的现有主力产品是 3000W 级别的工业级移动电源，主要服务工地、隧道、工程施工等 B 端场景，核心客户包括大型建筑装饰集团、市政工程项目。这类产品<strong>技术成熟、客户稳定</strong>，但也面临两个清晰的天花板：</p>
+    <p>• <strong>形态局限：</strong>重达 20+KG 的钣金外壳 + 拉杆 + 双轮，<strong>只能服务"必须用车拉的工地场景"</strong></p>
+    <p>• <strong>审美断层：</strong>工业感强烈、视觉语言陈旧，<strong>和市场上崛起的"正浩 EcoFlow"这类新一代品牌相比，在颜值上断代明显</strong></p>
+    <p>公司希望探索：<strong>是否可能做一款"保留核心技术，但视觉与体型重新塑造"的新产品，触达 B 端外的新人群</strong>——户外露营、家庭应急、车载等。</p>
+    <p><strong>这就是我作为主要设计者承接的设计任务。</strong></p>
+  </div>
+
+  <!-- ===== 设计策略 ===== -->
+  <div class="section">
+    <h2>设计策略</h2>
+    <h3>核心定位</h3>
+    <p><strong>「公司的技术 × 正浩的颜值 × 通用的体型」</strong></p>
+    <div class="insight-block">
+      核心技术不变，人群与外观全部重做。<br>
+      保留：公司原有的核心技术架构、安全防护方案、品牌技术语言<br>
+      重做：外观造型、体积规格（1 度电小型化）、目标用户场景、视觉美学
+    </div>
+
+    <h3>竞品研究 · 锁定参照系</h3>
+    <table class="compare-table">
+      <thead>
+        <tr><th>维度</th><th>公司老款（工业感）</th><th>正浩 EcoFlow（C 端代表）</th><th>我的设计目标</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>外观语言</td><td>重工业、钣金、蓝橙警示色</td><td>简洁、圆润、家居感</td><td><strong>取正浩的美学，保留公司的可靠感</strong></td></tr>
+        <tr><td>体型形态</td><td>20+KG · 拉杆 + 双轮</td><td>提手便携 / 小型化</td><td><strong>1 度电 · 单手可提</strong></td></tr>
+        <tr><td>用户场景</td><td>工地施工</td><td>户外 / 家庭 / 车载</td><td><strong>户外露营 / 家庭应急 / 车载 多场景</strong></td></tr>
+        <tr><td>操作界面</td><td>简单粗暴（开关 + 数显）</td><td>一体化数显 + 接口布局考究</td><td><strong>学习正浩的接口逻辑</strong></td></tr>
+        <tr><td>视觉重量</td><td>沉重 / 严肃</td><td>轻盈 / 友好</td><td><strong>轻盈但有质感</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="insight-block" style="margin-top:1.5rem;">
+      正浩之所以能跑出来，<strong>不是因为技术比传统工业品牌强</strong>，而是因为它<strong>用 C 端的设计语言，重新诠释了一个工业品类</strong>。公司在技术储备上有优势，缺的不是技术，<strong>是产品的"美学翻译"</strong>。
+    </div>
+  </div>
+
+  <!-- ===== AI 辅助设计工作流 ===== -->
+  <div class="section">
+    <h2>AI 辅助的设计工作流</h2>
+    <p>这是这个项目对我个人最大的方法论收获——验证了<strong>"AI + 3D"双工具流在工业设计中的实战可行性</strong>。</p>
+
+    <h3>完整工作流</h3>
+
+    <div class="workflow-step">
+      <div class="step-num">1️⃣ 市场调研</div>
+      <p>公司老款的优势与短板分析 → 正浩 EcoFlow 等竞品深度拆解 → 锁定"小型化 + 通用化 + 美学升级"方向</p>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">2️⃣ AI 辅助概念发散</div>
+      <p>工具：即梦 · 可灵 · 豆包（国产 AI 生图组合）→ 关键词策略：小型 + 便携 + 工业可靠感 + 现代美学 → 数十张方向图 → 筛选 / 合并 / 聚焦</p>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">3️⃣ 老师评审 · 方向收敛</div>
+      <p>与指导老师讨论筛选出的方向 → 排除技术不可行的方案 → 锁定 2-3 个深化方向</p>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">4️⃣ 3D 建模（Rhino）</div>
+      <p>把 AI 概念图翻译成精确的 3D 模型 → 考虑结构合理性、装配可行性 → 多角度推敲比例与细节</p>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">5️⃣ 多轮迭代修改</div>
+      <p>比例、细节、接口位置、材质表达 → 每轮反馈后回到 Rhino 修改</p>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">6️⃣ KeyShot 渲染 · 出图</div>
+      <p>多场景渲染图（户外 / 家庭 / 车载）→ 产品多角度展示图</p>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">7️⃣ 提交公司 · 手板验证</div>
+      <p>提交完整设计方案与建模文件 → 公司完成手板打印与后续测试</p>
+    </div>
+
+    <h3 style="margin-top:2rem;">我对"AI 辅助工业设计"的真实判断</h3>
+    <div class="ai-judge-block">
+      <div class="ai-judge-item can">
+        <h4>✅ AI 替代的是什么</h4>
+        <p>概念发散阶段的速度（从几天压缩到几小时）</p>
+        <p>"想象但画不出来"的卡点</p>
+        <p>大量方向图的快速试错</p>
+      </div>
+      <div class="ai-judge-item cannot">
+        <h4>❌ AI 不能替代的是什么</h4>
+        <p>工业设计的结构合理性判断（AI 生图常画出物理不可能的接口与装配关系）</p>
+        <p>3D 建模的精确性（必须靠 Rhino 等专业工具）</p>
+        <p>设计师对"产品落地可行性"的把握</p>
+      </div>
+    </div>
+    <p style="margin-top:1rem;"><strong>核心认知：</strong>AI 是<strong>前端发散加速器</strong>，Rhino + KeyShot 是<strong>中后端精细化落地与表达工具</strong>。<strong>两者缺一不可，设计师的判断在中间贯穿始终。</strong></p>
+
+    <h3>为什么用国产 AI 工具</h3>
+    <p>即梦、可灵、豆包等国产 AI 工具，<strong>在工业产品概念图这个具体场景下，优势是显著的</strong>：</p>
+    <p>• 中文 prompt 理解更精准，产品描述类术语翻译损耗低</p>
+    <p>• 国内产业链熟悉度高，生成的产品造型符合中国制造业的工程语言</p>
+    <p>• 多工具组合使用 → 互补不同风格倾向 → 拿到更广的方向覆盖</p>
+  </div>
+
+  <!-- ===== 关键设计决策 ===== -->
+  <div class="section">
+    <h2>关键设计决策</h2>
+
+    <div class="decision-card">
+      <div class="decision-label">决策一</div>
+      <div class="decision-title">体型 — 从"必须拉"到"可以提"</div>
+      <p>老款 20+KG 是"轮子拖" → 新款 1 度电小型化是"单手提"。</p>
+      <p><strong>这不是简单缩小，而是产品定位的迁移。</strong>20+KG 隐含"必须在固定场地使用"的场景假设，而单手便携意味着用户可以<strong>带着它走</strong>——这一个变化打开了户外、家庭、车载三个全新的场景空间。</p>
+    </div>
+
+    <div class="decision-card">
+      <div class="decision-label">决策二</div>
+      <div class="decision-title">外观 — 学习正浩的"美学翻译"，但不失公司的可靠感</div>
+      <p>正浩的产品语言是"家居化的工业品"，这是它的核心壁垒。<strong>但完全模仿不是答案</strong>——公司的客户群仍然需要看到"这是台真正能干活的设备"。</p>
+      <p>我的处理：<strong>用正浩的比例美学 + 公司的色彩与可靠细节</strong>——让产品看起来既有现代感，也让"看到它就知道能拉满"的视觉感知不消失。</p>
+    </div>
+
+    <div class="decision-card">
+      <div class="decision-label">决策三</div>
+      <div class="decision-title">接口与操作 — 借鉴正浩的逻辑，但保留公司的工程语义</div>
+      <p>老款的接口布局是"工程师能用即可"，正浩则把接口当成"产品的脸"。我重新规划了接口区：</p>
+      <p>• 接口分组化：输入 / 输出 / 显示 / 控制 各自有清晰边界</p>
+      <p>• 数显屏从"工程显示"升级为"用户友好读数"</p>
+      <p>• 但保留所有原有接口标识（对工程师用户群仍然可读）</p>
+    </div>
+  </div>
+
+  <!-- ===== 我的角色与交付 ===== -->
+  <div class="section">
+    <h2>我的角色与交付</h2>
+    <p><strong>项目角色：</strong>主要设计者 · 参与全流程</p>
+    <p><strong>我具体做了：</strong></p>
+    <ul class="role-list">
+      <li>市场调研与竞品分析</li>
+      <li>AI 概念发散（即梦 / 可灵 / 豆包）</li>
+      <li>Rhino 3D 建模</li>
+      <li>KeyShot 渲染与出图</li>
+      <li>项目阶段性总结与公司汇报</li>
+    </ul>
+    <p style="margin-top:1rem;"><strong>协作：</strong></p>
+    <p>• 与指导老师对齐方向、评审收敛</p>
+    <p>• 提交完整方案给公司，后续手板与测试由公司负责</p>
+  </div>
+
+  <!-- ===== 反思与收获 ===== -->
+  <div class="section">
+    <h2>反思与收获</h2>
+    <div class="decision-card">
+      <p><strong>1. 真实公司项目带来的最大成长——边界感</strong></p>
+      <p>学校作业的"自由发挥"，和真实公司项目的"必须在约束内创造价值"，是两件完全不同的事。这个项目让我学到：<strong>好的工业设计不是天马行空，而是在公司的技术、客户、品牌、生产工艺等多重约束下，找到最优解</strong>。</p>
+    </div>
+    <div class="decision-card">
+      <p><strong>2. AI 不是工业设计师的对手，是工业设计师的"前端加速器"</strong></p>
+      <p>概念阶段用 AI 做了大量发散，远超传统手绘草图的效率。但 AI 出的图<strong>不能直接用</strong>——必须由设计师判断哪些可行、哪些不可行、哪些能落地。<strong>这恰好证明工业设计师的核心价值在"判断"而不在"画图"</strong>。</p>
+    </div>
+    <div class="decision-card">
+      <p><strong>3. Rhino 等 3D 软件仍是工业设计师的根</strong></p>
+      <p>AI 再强，工业产品最终必须通过精确的 3D 模型才能进入生产流程。Rhino + KeyShot 的熟练度，是 AI 无法替代的硬实力。</p>
+    </div>
+    <div class="decision-card">
+      <p><strong>4. 学到了"美学翻译"这件事</strong></p>
+      <p>通过研究正浩，我意识到同一品类、相近技术的产品，<strong>仅仅靠"美学语言"的重塑就能打开新的市场空间</strong>。这是工业设计的真正价值。</p>
+    </div>
+  </div>
+
+  <!-- ===== 素材展示区 ===== -->
+  <div class="section">
+    <h2>设计过程与成果展示</h2>
+
+    <div class="image-grid">
+      <img src="../assets/images/power-station/pdf-p01.png" alt="产品宣传册 第1页" loading="lazy">
+      <img src="../assets/images/power-station/pdf-p03.png" alt="产品宣传册 第3页" loading="lazy">
+      <img src="../assets/images/power-station/pdf-p04.png" alt="产品宣传册 第4页" loading="lazy">
+      <img src="../assets/images/power-station/pdf-p05.png" alt="产品宣传册 第5页" loading="lazy">
+      <img src="../assets/images/power-station/pdf-p07.png" alt="产品宣传册 第7页" loading="lazy">
+      <img src="../assets/images/power-station/3bf146d159e986a36cdc4d374bbad7f7.png" alt="AI 概念图" loading="lazy">
+      <img src="../assets/images/power-station/pptx-s01.png" alt="渲染方案 1" loading="lazy">
+      <img src="../assets/images/power-station/5aaa9fedae8dda10bd211ea535ebb70c.png" alt="渲染方案 2" loading="lazy">
+    </div>
+  </div>
+
+  <!-- ===== 外部说明 ===== -->
+  <div class="section">
+    <h2>了解更多</h2>
+    <div class="privacy-notice">
+      本作品为公司委托学校的产学研合作项目，2024 年完成概念设计。本人作为主要设计者参与调研、设计、建模、渲染及汇报全过程。著作权归原公司所有，在此仅作设计能力展示用途，不展示具体技术参数与公司商业信息。
+    </div>
+  </div>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <div class="bottom-nav">
+    <a href="cognitive-system.html">← 上一个案例</a>
+    <a href="../index.html" class="bn-home">返回首页</a>
+    <a href="#" style="color:#ccc;pointer-events:none;">下一个案例 →</a>
+  </div>
+
+</div>
+
+</body>
+</html>

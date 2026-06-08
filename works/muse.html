@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse · 灵感收藏 — 张琳作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Caveat:wght@400;600&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Huiwen Mincho';
+  src: url('../HuiwenMincho.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============ RESET & BASE ============ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  color: #1a1a1a;
+  background: #fefcf6;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+::selection { background: #F4D758; color: #1a1a1a; }
+
+/* ============ LAYOUT ============ */
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ============ TOP NAV ============ */
+.top-nav {
+  padding: 1rem 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.top-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #888;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.top-nav a:hover { color: #1a1a1a; }
+
+/* ============ HEADER ============ */
+.case-header {
+  margin-bottom: 3rem;
+}
+.case-header h1 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+.case-header .subtitle {
+  font-size: 1.05rem;
+  color: #555;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.case-tag {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: rgba(43, 127, 216, 0.1);
+  color: #2B7FD8;
+  border: 1px solid rgba(43, 127, 216, 0.2);
+}
+
+/* ============ DATA CARDS ============ */
+.data-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+@media (max-width: 640px) {
+  .data-cards { grid-template-columns: 1fr; }
+}
+.data-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.data-card .big-num {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: #2B7FD8;
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+.data-card .small-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 0.25rem;
+}
+.data-card .desc {
+  font-size: 0.75rem;
+  color: #999;
+  line-height: 1.4;
+}
+
+/* ============ SECTIONS ============ */
+.section {
+  margin-bottom: 3rem;
+}
+.section h2 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+  color: #1a1a1a;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #F4D758;
+  display: inline-block;
+}
+.section h3 {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  color: #1a1a1a;
+}
+.section p {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+}
+
+/* ============ METHOD SUBSECTIONS ============ */
+.method-block {
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid rgba(43, 127, 216, 0.25);
+}
+
+/* ============ DECISION CARDS ============ */
+.decision-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+}
+.decision-card .decision-title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #1a1a1a;
+}
+.decision-card .decision-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #F7A946;
+  margin-bottom: 0.5rem;
+}
+.decision-card p {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.65;
+  margin-bottom: 0.4rem;
+}
+
+/* ============ RESULTS ============ */
+.results-list {
+  list-style: none;
+  padding: 0;
+}
+.results-list li {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.6;
+  padding: 0.3rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+.results-list li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: #F4D758;
+  font-size: 0.7rem;
+  top: 0.45rem;
+}
+
+/* ============ IMAGE GRID ============ */
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 540px) {
+  .image-grid { grid-template-columns: 1fr; }
+}
+.image-grid img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #f0ebe3;
+  display: block;
+}
+.image-placeholder {
+  aspect-ratio: 16/10;
+  border-radius: 12px;
+  background: #f0ebe3;
+  border: 2px dashed #d4c4a8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b8a890;
+  font-size: 0.85rem;
+}
+
+/* ============ EXTERNAL LINKS ============ */
+.link-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 2px solid #2B7FD8;
+  color: #2B7FD8;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.btn-outline:hover {
+  background: #2B7FD8;
+  color: #fff;
+}
+
+/* ============ HERO BUTTON ============ */
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: #2B7FD8;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 24px rgba(43,127,216,0.3);
+  margin-top: 0.5rem;
+}
+.hero-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(43,127,216,0.4);
+}
+
+/* ============ INFO CARDS (non-numeric) ============ */
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+@media (max-width: 640px) {
+  .info-cards { grid-template-columns: 1fr; }
+}
+.info-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.info-card .info-emoji {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+.info-card .info-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.5rem;
+}
+.info-card .info-desc {
+  font-size: 0.8rem;
+  color: #777;
+  line-height: 1.5;
+}
+
+/* ============ TABLE ============ */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+.compare-table th,
+.compare-table td {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(0,0,0,0.08);
+  text-align: left;
+  vertical-align: top;
+}
+.compare-table th {
+  background: rgba(43,127,216,0.06);
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #555;
+}
+.compare-table td:first-child {
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .compare-table { font-size: 0.7rem; }
+  .compare-table th, .compare-table td { padding: 0.5rem 0.4rem; }
+}
+
+/* ============ WORKFLOW STEPS ============ */
+.workflow-step {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  border-left: 3px solid #2B7FD8;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.workflow-step .step-num {
+  font-weight: 800;
+  font-size: 0.75rem;
+  color: #2B7FD8;
+  margin-bottom: 0.3rem;
+}
+.workflow-step p {
+  font-size: 0.88rem;
+  margin-bottom: 0.2rem;
+}
+
+/* ============ ROADMAP TABLE ============ */
+.roadmap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.roadmap-table td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.roadmap-table td:first-child {
+  font-weight: 700;
+  white-space: nowrap;
+  color: #2B7FD8;
+  width: 1%;
+}
+
+/* ============ BOTTOM NAV ============ */
+.bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+.bottom-nav a {
+  color: #888;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.bottom-nav a:hover { color: #1a1a1a; }
+.bottom-nav .bn-home {
+  font-weight: 600;
+  color: #2B7FD8;
+}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="../index.html">← 返回首页</a>
+</div>
+
+<div class="wrap">
+
+  <!-- ===== HEADER ===== -->
+  <header class="case-header">
+    <h1>Muse · 灵感收藏</h1>
+    <p class="subtitle">一个 AI 时代设计师独立从 0 到 1 做出来的灵感管理工具</p>
+    <div class="case-tags">
+      <span class="case-tag">🚀 个人项目</span>
+      <span class="case-tag">2026.5 – 至今</span>
+      <span class="case-tag">产品 + 设计 + AI 编码 + 部署</span>
+      <span class="case-tag">已上线 · 朋友在用</span>
+    </div>
+    <a href="https://musical-tarsier-e810aa.netlify.app" class="hero-btn" target="_blank" rel="noopener">🔗 在线访问 Muse</a>
+  </header>
+
+  <!-- ===== INFO CARDS ===== -->
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-emoji">🌐</div>
+      <div class="info-label">真实可访问</div>
+      <div class="info-desc">不是设计稿。部署在 Netlify，朋友圈实际使用。</div>
+    </div>
+    <div class="info-card">
+      <div class="info-emoji">🧍</div>
+      <div class="info-label">独立完成</div>
+      <div class="info-desc">一人定义 + 设计 + 编码 + 部署，没有工程团队的"个人产品落地"。</div>
+    </div>
+    <div class="info-card">
+      <div class="info-emoji">🤖</div>
+      <div class="info-label">AI 协作</div>
+      <div class="info-desc">设计师 × Claude 的工作流验证，不会写代码也能把想法做出来。</div>
+    </div>
+  </div>
+
+  <!-- ===== PROJECT BACKGROUND ===== -->
+  <div class="section">
+    <h2>项目背景</h2>
+    <p><strong>为什么做这个？</strong></p>
+    <p>我自己是高频灵感收集者——在小红书刷到有意思的视频、在 B 站看到值得二次创作的画面、在微信对话里偶然出现的金句，都想存下来。但我发现一个矛盾：</p>
+    <p><strong>收藏越多，找回越难；找回越难，越懒得回看；越懒得回看，收藏就只是堆积。</strong></p>
+    <p>我观察了一下市面上的工具：微信收藏像黑洞，进去就出不来；小红书收藏夹只能存站内；Cubox / Pocket 偏专业，主要做"稍后阅读"，不适合"灵感碎片"；花瓣 / Pinterest 偏视觉，文本不友好。</p>
+    <p>我意识到这是一个<strong>真实的市场缺口</strong>：为创作者设计的、跨平台的、轻量的"灵感碎片管理工具"。而我自己作为设计师 + 内容创作者，正好是核心用户。</p>
+  </div>
+
+  <!-- ===== 5 KEY DESIGN DECISIONS ===== -->
+  <div class="section">
+    <h2>5 个关键设计决策</h2>
+
+    <div class="decision-card">
+      <div class="decision-label">决策一</div>
+      <div class="decision-title">分享不打断</div>
+      <p>大多数收藏工具的"添加"按钮藏得很深，要打开 App、点收藏、选分类、写备注，5 步起。<strong>我的选择：简化到 1 步——看到 → 一键存。</strong>通过 PWA 的「添加到主屏幕」+ 剪贴板侦测，实现"切回 Muse 自动出现刚复制的链接，一键收藏"。</p>
+    </div>
+
+    <div class="decision-card">
+      <div class="decision-label">决策二</div>
+      <div class="decision-title">AI 可干预，但不主导</div>
+      <p>很多 AI 工具的问题是"过度智能"——用户还没说话，AI 就开始分类、打标签、推荐，反而干扰用户原本的思考节奏。<strong>我的选择：AI 在背景里待命，用户需要时再出场。</strong>不自动分类，用户主动唤起 AI 才生成标签 / 摘要 / 归类建议。</p>
+    </div>
+
+    <div class="decision-card">
+      <div class="decision-label">决策三</div>
+      <div class="decision-title">找回 &gt; 收藏</div>
+      <p>99% 的"剪藏类工具"都把重心放在"如何快速收藏"，却忽视了"如何快速找回"。这导致很多人收藏几千条，实际看过的不到 5%。<strong>我的选择：找回路径的设计权重 &gt; 收藏路径。</strong>主屏不是"添加"按钮，而是"回顾流"。打开 Muse 默认看到的是"过往的灵感"，而不是"新建"。</p>
+    </div>
+
+    <div class="decision-card">
+      <div class="decision-label">决策四</div>
+      <div class="decision-title">每周回顾</div>
+      <p>灵感如果只是"存进去"，过几天就忘了。<strong>我的选择：让 Muse 主动把过去的灵感重新推到你面前。</strong>每周一固定推送"上周你存了这些"，像 Spotify 的「每周新发现」，但用在自己的灵感上。</p>
+    </div>
+
+    <div class="decision-card">
+      <div class="decision-label">决策五</div>
+      <div class="decision-title">剪贴板侦测（最得意的一个）</div>
+      <p>国产 App 生态封闭——小红书 / 微信 / B 站等都不支持"系统级分享"，外部 App 收不到分享意图。这是 PWA 在中国 Android 环境的死结。<strong>我的选择：既然分享接口走不通，就侧面解决。</strong>用户在小红书 / B 站复制链接后，切回 Muse 自动检测剪贴板，顶部弹出黑色横幅"刚刚复制了 xiaohongshu.com... [收藏]"，一键存。从"看到 → 想收藏 → 找不到入口 → 放弃"变成"看到 → 复制 → 切回 → 一键存"，4 步、3 秒。</p>
+      <p style="margin-top:0.5rem;color:#888;font-style:italic;">[反思：这个决策让我意识到，当行业 / 平台 / 系统的限制无法突破时，用户体验的优化不在于"对抗"，而在于"绕开"。]</p>
+    </div>
+  </div>
+
+  <!-- ===== AI COLLABORATION WORKFLOW ===== -->
+  <div class="section">
+    <h2>AI 协作工作流</h2>
+    <p>这是这个项目对我个人最大的价值——<strong>验证了"设计师 × AI 编程"的可行性</strong>。</p>
+
+    <h3 style="margin-top:1.5rem;">我的角色</h3>
+    <p>产品定义 ✅ &nbsp; 用户研究 ✅ &nbsp; UI 设计 ✅ &nbsp; 视觉系统 ✅ &nbsp; 编码 → <strong>Claude 完成，我负责审阅与迭代</strong> &nbsp; 部署运维 ✅</p>
+
+    <h3 style="margin-top:1.5rem;">工作流（以「剪贴板侦测」功能为例）</h3>
+
+    <div class="workflow-step">
+      <div class="step-num">1️⃣ 我：把场景描述清楚</div>
+      <p>"用户在小红书复制链接 → 切回 Muse → 顶部要弹出一个黑色横幅，显示剪贴板内容 + 一键收藏按钮"</p>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">2️⃣ Claude：输出方案 + 代码</div>
+      <p>分析 PWA 的 Clipboard API、提供权限申请逻辑、实现横幅 UI + 交互。</p>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">3️⃣ 我：验收 + 反馈</div>
+      <p>在真机上测试，发现 Android 端权限弹窗体验不好。</p>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">4️⃣ Claude：迭代优化</div>
+      <p>改成"页面 focus 时被动检测，而非主动请求权限"。</p>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">5️⃣ 上线验证</div>
+      <p>部署到 Netlify，自测 + 朋友测，达到预期。</p>
+    </div>
+
+    <p style="margin-top:1.5rem;"><strong>关键认知：AI 不是替我做决策，是替我把决策执行下去。</strong>产品该怎么做→我决定；界面长什么样→我决定；代码具体怎么写→Claude 完成；出 bug 怎么修→我和 Claude 一起调试（我懂场景，它懂代码）。这种工作流让我作为一个非工程师，真正独立完成了产品从 0 到 1 的全过程。</p>
+  </div>
+
+  <!-- ===== VISUAL SYSTEM ===== -->
+  <div class="section">
+    <h2>视觉系统演变</h2>
+
+    <h3>早期版本：莫兰迪紫</h3>
+    <p>定位偏"高冷艺术感"，但色系太暗，不符合审美。紫色让"灵感收藏"显得过重、过严肃——"看着像艺术馆官网，不像每天用的工具"。</p>
+
+    <h3>改版后：暖黄 #F9B233</h3>
+    <p>调整后的逻辑：灵感是<strong>温度</strong>，不是冷感。暖黄让"添加"这个动作显得轻松、不犹豫。与小红书 / B 站等内容平台视觉上有差异化，切换时眼前一亮。</p>
+    <p><strong>这个改版让我学到：</strong>设计风格不是"美不美"的判断，是"用户在那个使用场景下感觉对不对"的判断。</p>
+  </div>
+
+  <!-- ===== TECH IMPLEMENTATION ===== -->
+  <div class="section">
+    <h2>技术实现</h2>
+
+    <p><strong>技术栈：</strong>前端 HTML + CSS + JavaScript（Claude 写）&nbsp;|&nbsp; PWA：Service Worker + Manifest（可离线、可"添加到主屏"）&nbsp;|&nbsp; 部署：Netlify（Drop 拖拽部署）&nbsp;|&nbsp; 没有后端：数据全部在用户本地 localStorage（隐私优先）</p>
+
+    <h3 style="margin-top:1.5rem;">关键技术亮点</h3>
+    <p>1. <strong>真 PWA 而非"网页快捷方式"</strong>——配置好 manifest + Service Worker，在支持的浏览器（Edge / Chrome）上可以装成独立应用，有应用图标、独立窗口、离线可用。</p>
+    <p>2. <strong>剪贴板 API 的实战应用</strong>——解决国产 Android 生态分享封闭的问题。</p>
+    <p>3. <strong>零后端架构</strong>——不收集任何用户数据，所有灵感都存在用户本地。</p>
+
+    <h3 style="margin-top:1.5rem;">踩过的坑</h3>
+    <p>国产 Android（小米 / 华为 / vivo）定制 Chrome 阉割了 PWA install API，只能装成"浏览器内的快捷方式"；国产 App（小红书 / 微信 / B 站）不响应系统级分享，任何外部 App 都无法接收它们的分享。<strong>解决思路：不和平台对抗，通过剪贴板侦测绕开限制。</strong></p>
+  </div>
+
+  <!-- ===== COMPETITOR COMPARISON ===== -->
+  <div class="section">
+    <h2>竞品对比</h2>
+    <div style="overflow-x:auto;">
+      <table class="compare-table">
+        <thead>
+          <tr><th>维度</th><th>Muse</th><th>Cubox</th><th>Pocket</th><th>微信收藏</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>定位</td><td>灵感碎片 + 找回</td><td>稍后阅读</td><td>稍后阅读</td><td>通用收藏</td></tr>
+          <tr><td>收藏路径</td><td>1 步（剪贴板侦测）</td><td>3 步（分享/复制粘贴）</td><td>3 步</td><td>2 步</td></tr>
+          <tr><td>找回设计</td><td>强调（首屏即回顾）</td><td>中等（分类）</td><td>中等（标签）</td><td>弱（列表）</td></tr>
+          <tr><td>AI 介入</td><td>用户主动唤起</td><td>自动</td><td>无</td><td>无</td></tr>
+          <tr><td>国产 App 兼容</td><td>通过剪贴板绕开</td><td>需要复制粘贴</td><td>不可用</td><td>仅微信内</td></tr>
+          <tr><td>数据归属</td><td>用户本地</td><td>云端账号</td><td>云端账号</td><td>微信账号</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== CURRENT STATUS & REFLECTION ===== -->
+  <div class="section">
+    <h2>当前状态与反思</h2>
+    <p><strong>项目状态：</strong>已上线，小范围真实使用（我自己 + 几个朋友）。</p>
+
+    <p><strong>真实反馈：</strong></p>
+    <p>"需要复制链接打开，有点不方便。" —— 朋友在使用中提到的体验 friction，这也验证了剪贴板侦测确实是核心痛点，后续值得继续优化收藏路径。</p>
+
+    <p style="margin-top:1.5rem;"><strong>学到的事：</strong></p>
+    <p>1. <strong>"独立做产品"不再依赖工程团队</strong>——设计师 + AI 协作，真的能把想法变成可用的产品。</p>
+    <p>2. <strong>限制不一定要正面突破</strong>——国产 Android 的 PWA 限制、国产 App 的分享封闭，我都没硬刚，而是绕开。这是产品决策中最重要的一课："先承认现实，再设计解决方案"。</p>
+    <p>3. <strong>用户场景 &gt; 技术先进性</strong>——Muse 没有用任何前沿技术（没用 React、没用 LLM 接入、没接入云），但解决了一个真实痛点。这比"用了最新框架"更有价值。</p>
+    <p>4. <strong>小而真 &gt; 大而空</strong>——几个朋友在真实使用，比 1000 个未来用户的 PPT 假设更有意义。</p>
+  </div>
+
+  <!-- ===== ROADMAP ===== -->
+  <div class="section">
+    <h2>后续规划</h2>
+    <table class="roadmap-table">
+      <tbody>
+        <tr><td>Now（进行中）</td><td>剪贴板侦测优化、每周回顾邮件提醒</td></tr>
+        <tr><td>Next（下一步）</td><td>接入 LLM 实现灵感自动归类（可选）/ 灵感二次创作辅助</td></tr>
+        <tr><td>Later（中期）</td><td>多端同步（可能用 iCloud / 微信小程序）</td></tr>
+        <tr><td>Future（远期）</td><td>探索"灵感 → 创作"的闭环，让 Muse 不只是收藏，而是创作起点</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== IMAGE GALLERY ===== -->
+  <div class="section">
+    <h2>素材展示</h2>
+    <div class="image-grid">
+      <div>
+        <img src="../assets/images/muse/01.jpg" alt="Muse 主页 · 回顾流首屏" loading="lazy">
+        <p style="font-size:0.78rem;color:#999;text-align:center;margin-top:0.4rem;">Muse 主页 · 回顾流首屏</p>
+      </div>
+      <div>
+        <img src="../assets/images/muse/02.jpg" alt="Muse 剪贴板侦测" loading="lazy">
+        <p style="font-size:0.78rem;color:#999;text-align:center;margin-top:0.4rem;">剪贴板侦测 · 一键收藏</p>
+      </div>
+      <div>
+        <img src="../assets/images/muse/03.jpg" alt="Muse 灵感详情" loading="lazy">
+        <p style="font-size:0.78rem;color:#999;text-align:center;margin-top:0.4rem;">灵感详情页</p>
+      </div>
+      <div>
+        <img src="../assets/images/muse/04.jpg" alt="Muse 收藏列表" loading="lazy">
+        <p style="font-size:0.78rem;color:#999;text-align:center;margin-top:0.4rem;">收藏列表视图</p>
+      </div>
+      <div>
+        <img src="../assets/images/muse/05.jpg" alt="Muse 界面展示" loading="lazy">
+        <p style="font-size:0.78rem;color:#999;text-align:center;margin-top:0.4rem;">界面展示</p>
+      </div>
+      <div>
+        <img src="../assets/images/muse/06.jpg" alt="Muse 界面展示" loading="lazy">
+        <p style="font-size:0.78rem;color:#999;text-align:center;margin-top:0.4rem;">界面展示</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXTERNAL LINKS ===== -->
+  <div class="section">
+    <h2>外部链接</h2>
+    <div class="link-buttons">
+      <a href="https://musical-tarsier-e810aa.netlify.app" class="btn-outline" target="_blank" rel="noopener">🔗 在线访问 Muse</a>
+    </div>
+    <p style="font-size:0.8rem;color:#999;margin-top:0.5rem;">PWA 应用，Edge / Chrome 浏览器打开可安装为独立 App</p>
+  </div>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <div class="bottom-nav">
+    <a href="xiaohongshu.html">← 上一个案例</a>
+    <a href="../index.html" class="bn-home">返回首页</a>
+    <a href="#" style="color:#ccc;pointer-events:none;">下一个案例 →</a>
+  </div>
+
+</div>
+
+</body>
+</html>

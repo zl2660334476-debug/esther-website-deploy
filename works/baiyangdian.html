@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>白洋淀端村镇亲水旅游品牌与服务系统设计 — 张琳作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Caveat:wght@400;600&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Huiwen Mincho';
+  src: url('../HuiwenMincho.ttf') format('truetype');
+  font-weight: normal; font-style: normal; font-display: swap;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  color: #1a1a1a; background: #fff;
+  -webkit-font-smoothing: antialiased; line-height: 1.6;
+}
+::selection { background: #F4D758; color: #1a1a1a; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.top-nav { padding: 1rem 1.5rem; max-width: 900px; margin: 0 auto; }
+.top-nav a {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  color: #888; text-decoration: none; font-size: 0.85rem; font-weight: 500;
+  transition: color 0.2s;
+}
+.top-nav a:hover { color: #1a1a1a; }
+
+/* Header */
+.case-header { margin-bottom: 2rem; }
+.case-header h1 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800;
+  letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.5rem;
+}
+.case-header .subtitle { font-size: 1rem; color: #555; margin-bottom: 1rem; line-height: 1.5; }
+.case-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.case-tag {
+  padding: 0.3rem 0.8rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em;
+  background: rgba(43, 127, 216, 0.1); color: #2B7FD8;
+  border: 1px solid rgba(43, 127, 216, 0.2);
+}
+
+/* Award highlight */
+.award-box {
+  background: linear-gradient(135deg, #fef9e7 0%, #fdebd0 100%);
+  border: 2px solid #F4D758;
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+.award-box .award-icon { font-size: 2rem; margin-bottom: 0.3rem; }
+.award-box .award-title {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 1.2rem; font-weight: 800; color: #1a1a1a; margin-bottom: 0.2rem;
+}
+.award-box .award-sub { font-size: 0.8rem; color: #888; letter-spacing: 0.08em; }
+
+/* Info cards row */
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.info-card {
+  background: #f8fafc;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 12px;
+  padding: 1.2rem;
+  text-align: center;
+}
+.info-card .info-card-num {
+  font-family: 'Huiwen Mincho', serif;
+  font-size: 1.8rem; font-weight: 900; color: #2B7FD8;
+  line-height: 1;
+}
+.info-card .info-card-label {
+  font-size: 0.82rem; color: #555; margin-top: 0.3rem; font-weight: 500;
+}
+
+/* Sections */
+.section { margin-bottom: 2.5rem; }
+.section h2 {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em;
+  margin-bottom: 0.75rem; color: #1a1a1a;
+  padding-bottom: 0.4rem; border-bottom: 2px solid #2B7FD8; display: inline-block;
+}
+.section h3 {
+  font-size: 1rem; font-weight: 700; color: #2B7FD8;
+  margin-bottom: 0.5rem; margin-top: 1.5rem;
+}
+.section h3:first-child { margin-top: 0; }
+.section p { font-size: 0.92rem; color: #555; line-height: 1.7; margin-bottom: 0.5rem; }
+
+/* Deliverable list */
+.deliver-list {
+  list-style: none; padding: 0;
+}
+.deliver-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  font-size: 0.92rem; color: #444;
+}
+.deliver-list li strong { color: #1a1a1a; }
+
+/* Role badge */
+.role-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(43, 127, 216, 0.06);
+  border: 1px solid rgba(43, 127, 216, 0.15);
+  border-radius: 12px;
+  padding: 0.8rem 1.2rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700; font-size: 0.9rem; color: #2B7FD8;
+}
+
+/* Status */
+.status-tag {
+  display: inline-block;
+  padding: 0.3rem 0.8rem; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 600;
+  background: rgba(244, 215, 88, 0.2); color: #8a7a1a;
+}
+
+/* Copyright */
+.copyright-note {
+  background: #f8fafc;
+  border-left: 3px solid #2B7FD8;
+  padding: 1rem 1.2rem; border-radius: 0 8px 8px 0;
+  font-size: 0.8rem; color: #888; line-height: 1.6; margin-bottom: 2.5rem;
+}
+
+/* Image grid */
+.image-grid {
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.image-grid img {
+  width: 100%; border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.08); display: block;
+}
+
+/* Bottom nav */
+.bottom-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(0,0,0,0.08);
+}
+.bottom-nav a { color: #888; text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+.bottom-nav a:hover { color: #1a1a1a; }
+.bottom-nav .bn-home { font-weight: 600; color: #2B7FD8; }
+
+@media (max-width: 768px) {
+  .info-cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="../index.html">← 返回首页</a>
+</div>
+
+<div class="wrap">
+  <header class="case-header">
+    <h1>白洋淀端村镇亲水旅游品牌与服务系统设计</h1>
+    <p class="subtitle">IP × App × 空间 · 一套生态研学服务系统</p>
+    <div class="case-tags">
+      <span class="case-tag">🎨 服务系统设计</span>
+      <span class="case-tag">2025</span>
+      <span class="case-tag">项目负责人</span>
+      <span class="case-tag">主设计师</span>
+    </div>
+  </header>
+
+  <!-- Award -->
+  <div class="award-box">
+    <div class="award-icon">🏆</div>
+    <div class="award-title">第六届金芦苇工业设计奖 · 专项赛</div>
+    <div class="award-sub">2025 GOLDREED INDUSTRIAL DESIGN AWARD</div>
+  </div>
+
+  <!-- Core info cards -->
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-card-num">6 维</div>
+      <div class="info-card-label">服务蓝图 / IP / 品牌 / App / 空间 / 路线</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-num">12+</div>
+      <div class="info-card-label">完整 App UI 界面</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-num">实地</div>
+      <div class="info-card-label">概念落地基于真实村落调研</div>
+    </div>
+  </div>
+
+  <!-- Project intro -->
+  <div class="section">
+    <h2>项目简介</h2>
+    <p>为白洋淀核心村落「端村」打造亲水旅游品牌「<strong>REEDFLOW</strong>」，覆盖<strong>线下空间体验 · 线上 App 服务 · IP 品牌延展</strong>的一体化解决方案。</p>
+  </div>
+
+  <!-- Design deliverables -->
+  <div class="section">
+    <h2>设计交付</h2>
+
+    <h3>1. 服务蓝图 · 用户旅程</h3>
+    <p>以"端村生态研学旅程"为骨架，梳理活动前准备 → 码头登船 → 游玩体验 → 离船上岸的完整服务链路。</p>
+
+    <h3>2. IP 形象「REEDFLOW」</h3>
+    <p>荷叶绿 × 黑鱼剪影 · 端村文化与生态意象的人格化表达。</p>
+
+    <h3>3. 品牌延展</h3>
+    <p>LOGO + 周边产品矩阵（马克杯 / 帆布袋 / 抱枕 / 手机壳 / 双肩包 / 生态瓶）。</p>
+
+    <h3>4. App UI 设计</h3>
+    <p>12+ 界面 · 研学课程 / 商城 / 鸟类图鉴 / AR 互动 / 个人中心等完整流程。</p>
+
+    <h3>5. 线下空间</h3>
+    <p>滨水景观 · 廊桥 · 船坞等关键节点的实景渲染。</p>
+
+    <h3>6. 研学路线规划</h3>
+    <p>串联白洋淀生态展示馆 / 水质检测小码头 / 鸬鹚捕鱼观察湾等多个研学节点。</p>
+  </div>
+
+  <!-- My role -->
+  <div class="section">
+    <h2>我的角色</h2>
+    <div class="role-badge">项目负责人 · 主设计师</div>
+    <ul class="deliver-list">
+      <li>项目整体统筹与分工</li>
+      <li>团队协调与跨方对接</li>
+      <li>主导多维度设计交付</li>
+    </ul>
+  </div>
+
+  <!-- Status -->
+  <div class="section">
+    <h2>项目状态</h2>
+    <span class="status-tag">概念化方案 · 基于实地调研 · 后期推进落地中</span>
+  </div>
+
+  <!-- Copyright -->
+  <div class="copyright-note">
+    本作品为 2025 年第六届金芦苇工业设计奖参赛作品，响应单位：河北工业大学。仅作设计能力展示用途。
+  </div>
+
+  <!-- Image gallery -->
+  <div class="section">
+    <h2>设计方案</h2>
+    <div class="image-grid">
+      <img src="../assets/images/baiyangdian/s01.png" alt="白洋淀 1" loading="lazy">
+      <img src="../assets/images/baiyangdian/s02.png" alt="白洋淀 2" loading="lazy">
+      <img src="../assets/images/baiyangdian/s03.png" alt="白洋淀 3" loading="lazy">
+      <img src="../assets/images/baiyangdian/s04.png" alt="白洋淀 4" loading="lazy">
+      <img src="../assets/images/baiyangdian/s05.png" alt="白洋淀 5" loading="lazy">
+      <img src="../assets/images/baiyangdian/s06.png" alt="白洋淀 6" loading="lazy">
+      <img src="../assets/images/baiyangdian/s07.png" alt="白洋淀 7" loading="lazy">
+      <img src="../assets/images/baiyangdian/s08.png" alt="白洋淀 8" loading="lazy">
+      <img src="../assets/images/baiyangdian/s09.png" alt="白洋淀 9" loading="lazy">
+      <img src="../assets/images/baiyangdian/s10.png" alt="白洋淀 10" loading="lazy">
+      <img src="../assets/images/baiyangdian/s11.png" alt="白洋淀 11" loading="lazy">
+      <img src="../assets/images/baiyangdian/award.png" alt="奖项证书" loading="lazy">
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <a href="cognitive-system.html">← 上一个案例</a>
+    <a href="../index.html" class="bn-home">返回首页</a>
+    <a href="#" style="color:#ccc;pointer-events:none;">下一个案例 →</a>
+  </div>
+</div>
+
+</body>
+</html>

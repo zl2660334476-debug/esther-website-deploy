@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张琳 — 在AI时代不断学习，认真生活，勇往直前</title>
+<meta name="description" content="张琳的个人网站。从产品设计到AI产品经理，在AI时代不断学习，认真生活。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Caveat:wght@400;600&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Huiwen Mincho';
+  src: url('HuiwenMincho.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Xiaolai';
+  src: url('Xiaolai.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============ JOURNEY — CHAT INTERVIEW ============ */
+.journey-section { padding: 80px 2rem; background: #fefcf6; }
+.journey-inner { max-width: 1200px; margin: 0 auto; }
+.journey-headline {
+  font-family: 'Huiwen Mincho', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  text-align: center; margin-bottom: 2.5rem; color: #1a1a1a;
+}
+.journey-headline em { font-style: normal; color: #2B7FD8; }
+
+.journey-two-screens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 768px) {
+  .journey-two-screens { grid-template-columns: 1fr; }
+}
+
+.journey-window {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+  background: #fff;
+  height: 70vh;
+  display: flex;
+  flex-direction: column;
+}
+.journey-window-bar {
+  background: #f0f0f0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+.journey-window-dots { display: flex; gap: 6px; }
+.journey-window-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.journey-window-title { font-size: 12px; color: #888; font-weight: 500; }
+
+.journey-chat-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fafafa;
+}
+
+.jchat { max-width: 85%; }
+.jchat-name { font-size: 10px; color: #999; margin-bottom: 2px; font-weight: 600; }
+.jchat-tag { font-size: 10px; color: #2B7FD8; font-weight: 700; margin-bottom: 2px; }
+.jchat-msg {
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.jchat--cola { align-self: flex-start; }
+.jchat--cola .jchat-msg { background: #2B7FD8; color: #fff; border-bottom-left-radius: 4px; }
+.jchat--me { align-self: flex-end; }
+.jchat--me .jchat-msg { background: #F4D758; color: #1a1a1a; border-bottom-right-radius: 4px; }
+.jchat--me .jchat-name { text-align: right; }
+
+</style>
+<style>
+/* ============ RESET & BASE ============ */
+  /* ============ LOADING OVERLAY ============ */
+  #page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #fefcf6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  }
+  #page-loader.loaded {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .loader-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #2B7FD8;
+    display: inline-block;
+    margin: 0 4px;
+    animation: loaderBounce 1.2s infinite ease-in-out;
+  }
+  .loader-dot:nth-child(2) { animation-delay: 0.2s; }
+  .loader-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes loaderBounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+  .loader-text {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: #888;
+    letter-spacing: 0.05em;
+  }
+  .loader-slow {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #bbb;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .loader-slow.show { opacity: 1; }
+
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; overflow-x: hidden; }
+body {
+  font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  color: #1a1a1a;
+  background: #fefcf6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #F4D758; color: #1a1a1a; }
+
+/* ============ CUSTOM CURSOR GLOW ============ */
+.cursor-glow {
+  position: fixed;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244,215,88,0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+  opacity: 0;
+}
+body:hover .cursor-glow { opacity: 1; }
+
+/* ============ SECTION COMMON ============ */
+section { position: relative; }
+.section-label {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 3rem;
+}
+
+/* ============ HERO — TERMINAL STYLE ============ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #0d1117;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.terminal-window {
+  width: 100%;
+  max-width: 720px;
+  background: #161b22;
+  border-radius: 12px;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  background: #1c2129;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.terminal-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+}
+.terminal-dot--red { background: #ff5f57; }
+.terminal-dot--yellow { background: #febc2e; }
+.terminal-dot--green { background: #28c840; }
+.terminal-header-title {
+  flex: 1;
+  text-align: center;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.35);
+  margin-right: 52px; /* offset for dots */
+}
+
+.terminal-body {
+  padding: 1.8rem 2rem 2.5rem;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: clamp(0.85rem, 1.8vw, 1rem);
+  line-height: 1.8;
+  min-height: 360px;
+}
+.terminal-line {
+  opacity: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.terminal-line.visible {
+  opacity: 1;
+}
+.terminal-line .cmd {
+  color: #2B7FD8;
+}
+.terminal-line .cmd-text {
+  color: #8b949e;
+}
+.terminal-line .output {
+  color: #F4D758;
+}
+.terminal-line .highlight {
+  color: #28c840;
+}
+.terminal-line .link {
+  color: #F7A946;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  cursor: default;
+}
+.terminal-line .emoji {
+  color: #fff;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  background: #F4D758;
+  vertical-align: text-bottom;
+  animation: cursorBlink 1s step-end infinite;
+}
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 0.8; transform: translateY(0); }
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s 8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-scroll span {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.hero-scroll-line {
+  width: 1px; height: 40px;
+  background: #F4D758;
+  opacity: 0.4;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.3; }
+  50% { transform: scaleY(1.5); opacity: 0.6; }
+}
+
+/* ============ ABOUT — CHAT DIALOG ============ */
+.about {
+  padding: 8rem 2rem;
+  background: linear-gradient(180deg, #fffef8 0%, #fefcf0 100%);
+  position: relative;
+}
+.about-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.about .section-label { text-align: center; }
+.about-headline {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  text-align: center;
+  margin-bottom: 4rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.about-headline em {
+  font-style: normal;
+  color: #2B7FD8;
+}
+
+.about-chat-layout {
+  display: flex;
+  gap: 4rem;
+  align-items: flex-start;
+}
+/* Photo area */
+.about-photo-area {
+  flex: 0 0 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.about-photo-wrapper {
+  width: 240px; height: 240px;
+  border-radius: 28px;
+  background: #fff;
+  overflow: hidden;
+  border: 4px solid #F4D758;
+  box-shadow: 0 8px 40px rgba(244,215,88,0.2);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.about-photo-wrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 50px rgba(244,215,88,0.3);
+}
+.about-photo-wrapper img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.about-photo-name {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+.about-photo-title {
+  font-size: 0.85rem;
+  color: #888;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* Chat bubbles */
+.about-chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.chat-bubble {
+  max-width: 85%;
+  padding: 1rem 1.4rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(16px) scale(0.95);
+  animation: bubblePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  position: relative;
+}
+.chat-bubble--cola {
+  align-self: flex-start;
+  background: #2B7FD8;
+  color: #fff;
+  border-bottom-left-radius: 6px;
+  box-shadow: 0 4px 16px rgba(43,127,216,0.2);
+}
+.chat-bubble--cola .chat-sender {
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.7;
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.05em;
+}
+.chat-bubble--me {
+  align-self: flex-end;
+  background: #F4D758;
+  color: #1a1a1a;
+  border-bottom-right-radius: 6px;
+  box-shadow: 0 4px 16px rgba(244,215,88,0.25);
+}
+.chat-bubble--me .chat-sender {
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.6;
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.05em;
+  text-align: right;
+}
+
+@keyframes bubblePop {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-chat-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+  }
+  .about-photo-area { flex: none; }
+  .about-photo-wrapper { width: 180px; height: 180px; border-radius: 22px; }
+  .chat-bubble { max-width: 95%; }
+}
+
+/* ============ TIMELINE ============ */
+.timeline-section {
+  padding: 8rem 2rem;
+  background: #fefcf6;
+  position: relative;
+}
+.timeline-section-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.timeline-section .section-label { text-align: center; }
+.timeline-section-headline {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  text-align: center;
+  margin-bottom: 5rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.timeline-section-headline em {
+  font-style: normal;
+  color: #2B7FD8;
+}
+.timeline {
+  position: relative;
+  padding-left: 3rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #F4D758, #2B7FD8, #F7A946);
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tl-item.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -3rem;
+  top: 0.5rem;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 3px solid #F4D758;
+  background: #fefcf6;
+  z-index: 1;
+  transition: all 0.3s;
+}
+.tl-item:nth-child(2)::before { border-color: #2B7FD8; }
+.tl-item:nth-child(3)::before { border-color: #F7A946; }
+.tl-item:nth-child(4)::before { border-color: #1a1a1a; }
+
+.tl-item.is-visible::before {
+  background: #F4D758;
+  box-shadow: 0 0 0 6px rgba(244,215,88,0.2);
+}
+.tl-item:nth-child(2).is-visible::before { background: #2B7FD8; box-shadow: 0 0 0 6px rgba(43,127,216,0.2); }
+.tl-item:nth-child(3).is-visible::before { background: #F7A946; box-shadow: 0 0 0 6px rgba(247,169,70,0.2); }
+.tl-item:nth-child(4).is-visible::before { background: #1a1a1a; box-shadow: 0 0 0 6px rgba(26,26,26,0.15); }
+
+.tl-year {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: #999;
+  margin-bottom: 0.5rem;
+}
+.tl-title {
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+.tl-desc {
+  font-weight: 300;
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ============ OPINIONS — FULLSCREEN SCROLL ============ */
+.opinions-section {
+  position: relative;
+}
+.opinion-slide {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.opinion-slide:nth-child(1) { background: #F4D758; }
+.opinion-slide:nth-child(2) { background: #2B7FD8; color: #fff; }
+.opinion-slide:nth-child(3) { background: #fefcf6; }
+.opinion-slide:nth-child(4) { background: #F7A946; }
+.opinion-slide:nth-child(5) { background: #1a2332; color: #fff; }
+
+.opinion-number {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(6rem, 20vw, 16rem);
+  opacity: 0.06;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  pointer-events: none;
+}
+.opinion-slide:nth-child(2) .opinion-number,
+.opinion-slide:nth-child(5) .opinion-number { opacity: 0.08; color: #fff; }
+
+.opinion-text { font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 5.5vw, 3.8rem);
+  max-width: 800px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(50px) scale(0.95);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.opinion-text.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.opinion-deco {
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  opacity: 0.5;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============ PORTFOLIO ============ */
+.portfolio {
+  padding: 6rem 2rem 8rem;
+  background: #fefcf6;
+}
+.portfolio-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.portfolio-headline {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  text-align: center;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+.portfolio-sub {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #999;
+  margin-bottom: 3.5rem;
+  letter-spacing: 0.06em;
+}
+
+.portfolio-category {
+  margin-bottom: 3rem;
+}
+.portfolio-cat-title {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 1rem;
+  padding-left: 0.2rem;
+}
+
+.portfolio-card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.portfolio-card {
+  flex: 1 1 240px;
+  min-width: 220px;
+  max-width: 320px;
+  border-radius: 18px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 200px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s;
+  transform-style: preserve-3d;
+  will-change: transform;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.portfolio-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+}
+
+/* Color variants */
+.portfolio-card--yellow {
+  background: linear-gradient(135deg, #F4D758 0%, #F7A946 100%);
+}
+.portfolio-card--blue {
+  background: linear-gradient(135deg, #2B7FD8 0%, #1a5fa0 100%);
+  color: #fff;
+}
+.portfolio-card--light {
+  background: #fff;
+}
+.portfolio-card--ghost {
+  background: rgba(255,255,255,0.5);
+  border: 1px dashed rgba(0,0,0,0.1);
+}
+
+/* Real card highlight */
+.portfolio-card.is-real {
+  border: 2px solid rgba(43, 127, 216, 0.35);
+  box-shadow: 0 6px 28px rgba(43, 127, 216, 0.12);
+}
+.portfolio-card.is-real:hover {
+  box-shadow: 0 18px 48px rgba(43, 127, 216, 0.22);
+}
+
+/* Placeholder state */
+.portfolio-card.is-placeholder {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+.portfolio-card.is-placeholder:hover {
+  transform: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+/* Background decoration text */
+.portfolio-card-bg-text {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  opacity: 0.08;
+  line-height: 1;
+  pointer-events: none;
+}
+.portfolio-card--blue .portfolio-card-bg-text { opacity: 0.1; }
+.portfolio-card--light .portfolio-card-bg-text { opacity: 0.06; }
+
+.portfolio-card-content {
+  position: relative;
+  z-index: 1;
+}
+.portfolio-card-emoji {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+.portfolio-card-title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+.portfolio-card-desc {
+  font-weight: 300;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  opacity: 0.8;
+  margin-bottom: 0.6rem;
+}
+.portfolio-card-tag {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 100px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.portfolio-card--yellow .portfolio-card-tag {
+  background: rgba(26,26,26,0.1);
+  color: rgba(26,26,26,0.7);
+}
+.portfolio-card--blue .portfolio-card-tag {
+  background: rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.9);
+}
+.portfolio-card--light .portfolio-card-tag {
+  background: rgba(43,127,216,0.1);
+  color: #2B7FD8;
+}
+.portfolio-card--ghost .portfolio-card-tag {
+  background: rgba(0,0,0,0.05);
+  color: #999;
+}
+
+/* Coming soon badge */
+.portfolio-card-badge {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 2;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background: rgba(43,127,216,0.15);
+  color: #2B7FD8;
+}
+
+@media (max-width: 768px) {
+  .portfolio-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-height: 160px;
+  }
+}
+
+/* ============ CONTACT ============ */
+.contact {
+  background: #1a2332;
+  color: #fff;
+  padding: 8rem 2rem;
+  text-align: center;
+}
+.contact-inner {
+  max-width: 600px;
+  margin: 0 auto;
+}
+.contact-headline {
+  font-family: 'Huiwen Mincho', 'Noto Serif SC', serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+.contact-sub {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  opacity: 0.5;
+  margin-bottom: 3rem;
+}
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 4rem;
+}
+.contact-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 400;
+  opacity: 0.7;
+  transition: all 0.3s;
+  position: relative;
+  padding-bottom: 4px;
+}
+.contact-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: #F4D758;
+  transition: width 0.3s;
+}
+.contact-link:hover { opacity: 1; }
+.contact-link:hover::after { width: 100%; }
+
+.contact-quote {
+  font-weight: 300;
+  font-size: 0.9rem;
+  opacity: 0.35;
+  line-height: 1.8;
+}
+
+/* Footer */
+.footer {
+  background: #1a2332;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 2rem;
+  text-align: center;
+}
+.footer p {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.1em;
+}
+
+/* ============ PARALLAX DECORATION ============ */
+.parallax-dot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+  .project-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .project-card { min-height: 320px; padding: 2rem; }
+  .timeline { padding-left: 2.5rem; }
+  .timeline::before { left: 4px; }
+  .tl-item::before { left: -2.5rem; width: 10px; height: 10px; }
+  .opinion-text { font-family: 'Huiwen Mincho', 'Noto Serif SC', serif; font-size: clamp(1.5rem, 6vw, 2.5rem); }
+  .work-card { flex: 0 0 280px; }
+  .contact-links { gap: 1.5rem; }
+  .terminal-window { border-radius: 8px; }
+  .terminal-body { padding: 1.2rem 1rem 2rem; font-size: 0.8rem; min-height: 280px; }
+  .terminal-header-title { display: none; }
+}
+
+/* ============ ANIMATIONS ============ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-up-delay-1 { transition-delay: 0.1s; }
+.fade-up-delay-2 { transition-delay: 0.2s; }
+.fade-up-delay-3 { transition-delay: 0.3s; }
+
+</style>
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="page-loader">
+  <div>
+    <span class="loader-dot"></span>
+    <span class="loader-dot"></span>
+    <span class="loader-dot"></span>
+  </div>
+  <div class="loader-text">正在加载</div>
+  <div class="loader-slow" id="loader-slow-msg">网络较慢，请耐心等待</div>
+</div>
+
+
+<!-- Cursor glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ==================== HERO — TERMINAL ==================== -->
+<section class="hero">
+  <div class="terminal-window">
+    <div class="terminal-header">
+      <div class="terminal-dot terminal-dot--red"></div>
+      <div class="terminal-dot terminal-dot--yellow"></div>
+      <div class="terminal-dot terminal-dot--green"></div>
+      <div class="terminal-header-title">zhanglin@product ~ %</div>
+    </div>
+    <div class="terminal-body" id="terminalBody">
+      <!-- Lines injected by JS typewriter -->
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section class="about" id="aboutSection">
+  <div class="about-inner">
+    <h2 class="about-headline fade-up">用产品思维<br>让AI真正<em>落地</em></h2>
+
+    <div class="about-chat-layout">
+      <div class="about-photo-area fade-up">
+        <div class="about-photo-wrapper">
+          <img src="avatar.jpg" alt="张琳">
+        </div>
+        <div class="about-photo-name">张琳</div>
+        <div class="about-photo-title">AI 产品经理</div>
+      </div>
+
+      <div class="about-chat">
+        <div class="chat-bubble chat-bubble--cola" style="animation-delay: 0.1s;">
+          <div class="chat-sender">✦ 关于我</div>
+          产品设计本科 + 研究生在读，但我做产品的方式不只是"画设计稿"——我会用 AI 工具写代码、做调研、跑增长，把一个产品从想法做到上线。
+        </div>
+        <div class="chat-bubble chat-bubble--me" style="animation-delay: 0.3s;">
+          <div class="chat-sender">张琳</div>
+          我的差异化：设计师对用户的敏感度 + AI 协作的工程落地能力。
+        </div>
+        <div class="chat-bubble chat-bubble--cola" style="animation-delay: 0.5s;">
+          <div class="chat-sender">✦ 做过什么</div>
+          独立运营 AI 教育内容账号 30 天卖 285 单 · 10 天用 Claude 上线一个 PWA 工具 · 金芦苇工业设计奖专项赛获奖者。
+        </div>
+        <div class="chat-bubble chat-bubble--me" style="animation-delay: 0.7s;">
+          <div class="chat-sender">张琳</div>
+          我相信 AI 时代的产品经理，不是"会说话"，而是"能交付"。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== JOURNEY — CHAT INTERVIEW ==================== -->
+<section class="journey-section" id="journeySection">
+  <div class="journey-inner">
+    <p class="section-label fade-up">My Journey</p>
+    <h2 class="journey-headline fade-up">从设计到AI，一条<em>不断进化</em>的路</h2>
+    
+    <div class="journey-two-screens fade-up">
+      <!-- 第一屏：建筑时期 -->
+      <div class="journey-screen">
+        <div class="journey-window">
+          <div class="journey-window-bar">
+            <div class="journey-window-dots">
+              <span style="background:#ff5f57;"></span>
+              <span style="background:#ffbd2e;"></span>
+              <span style="background:#27c93f;"></span>
+            </div>
+            <div class="journey-window-title">二宝 和 张琳 的 Journey · 设计时期</div>
+          </div>
+          <div class="journey-chat-area">
+            <div class="jchat jchat--cola">
+              <div class="jchat-name">🫧 二宝</div>
+              <div class="jchat-msg">跟大家讲讲你的经历吧？</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">好呀，从大学开始说吧 ☺️</div>
+            </div>
+            <div class="jchat jchat--cola">
+              <div class="jchat-name">🫧 二宝</div>
+              <div class="jchat-tag">大学 · 产品设计 🎨</div>
+              <div class="jchat-msg">你学的是产品设计？</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">对，产品设计专业。学了四年怎么做设计、怎么理解用户需求、怎么把想法落地成真实的产品 📐 当时觉得"以人为本"是句口号，后来才发现这是刻在骨子里的思维方式</div>
+            </div>
+            <div class="jchat jchat--cola">
+              <div class="jchat-name">🫧 二宝</div>
+              <div class="jchat-tag">毕业后 · 设计师 💻</div>
+              <div class="jchat-msg">然后做了设计师？</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">是的，做了产品设计师 ✏️ 那段时间每天跟交互稿、原型图打交道，练就了对用户体验的直觉</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">但慢慢发现，我真正感兴趣的不只是"怎么设计"，更是"设计什么"以及"为什么这样设计"——我开始往产品方向靠了</div>
+            </div>
+            <div class="jchat jchat--cola">
+              <div class="jchat-name">🫧 二宝</div>
+              <div class="jchat-msg">从设计师到产品经理，跨度不小</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">是的，但设计思维本身就是产品经理的核心能力之一 💡 理解用户、定义问题、快速迭代——这些底层逻辑是通的</div>
+            </div>
+            <div class="jchat jchat--cola">
+              <div class="jchat-name">🫧 二宝</div>
+              <div class="jchat-msg">后来怎么和AI结缘了？</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">2024年AI爆发的时候，我意识到这不是另一个技术风口，而是产品范式的根本变化 🚀 一个产品经理如果不懂AI，就像2010年的PM不懂移动互联网</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">所以我开始系统学习AI产品知识，用AI工具做项目，让自己真正跑起来 💪</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二屏：探索时期 -->
+      <div class="journey-screen">
+        <div class="journey-window">
+          <div class="journey-window-bar">
+            <div class="journey-window-dots">
+              <span style="background:#ff5f57;"></span>
+              <span style="background:#ffbd2e;"></span>
+              <span style="background:#27c93f;"></span>
+            </div>
+            <div class="journey-window-title">二宝 和 张琳 的 Journey · AI 产品时期</div>
+          </div>
+          <div class="journey-chat-area">
+            <div class="jchat jchat--cola">
+              <div class="jchat-name">🫧 二宝</div>
+              <div class="jchat-tag">2026年4-5月 · 小红书实战 📕</div>
+              <div class="jchat-msg">听说你运营了一个教育类小红书账号？</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">对，美术教资垂类的。从0开始做，算是我的AI产品经理实战项目 🚀</div>
+            </div>
+            <div class="jchat jchat--cola">
+              <div class="jchat-name">🫧 二宝</div>
+              <div class="jchat-msg">做了哪些事情？</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">首先洞察用户——考生的核心痛点不是"资料不足"，而是"东西太多不知道从哪学" 📊 然后我用NotebookLM梳理考点，做减法而不是加资料</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">设计了分层产品：9.9元的标准化资料包做引流，带练服务做高客单转化。定价也是数据驱动的——先测5.9元验证需求，再调到9.9元</div>
+            </div>
+            <div class="jchat jchat--cola">
+              <div class="jchat-name">🫧 二宝</div>
+              <div class="jchat-tag">成果 📈</div>
+              <div class="jchat-msg">效果怎么样？</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">近30天曝光22.6万、观看4.3万、互动1144，累计成交285笔、收入¥2500 💰 封面点击率19%、超过99%同类作者。从0跑通了"内容获客→产品转化"的完整商业闭环</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">更重要的是，我验证了自己的一套方法论：产品思维 + AI工具链 + 数据驱动 = 可复制的增长模型 ✨</div>
+            </div>
+            <div class="jchat jchat--cola">
+              <div class="jchat-name">🫧 二宝</div>
+              <div class="jchat-msg">最大的收获是什么？</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">理解了"标准化"和"个性化"之间的矛盾——这正是AI能做、且应该做的事 🎯 这也是我想在AI产品经理这条路上持续深耕的方向</div>
+            </div>
+            <div class="jchat jchat--cola">
+              <div class="jchat-name">🫧 二宝</div>
+              <div class="jchat-msg">未来呢？</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">继续做AI产品经理，让更多好产品真正落地，让AI不只是概念，而是能解决问题的真实工具 💪</div>
+            </div>
+            <div class="jchat jchat--cola">
+              <div class="jchat-name">🫧 二宝</div>
+              <div class="jchat-msg">一切困难都是纸老虎 ✨</div>
+            </div>
+            <div class="jchat jchat--me">
+              <div class="jchat-name">张琳</div>
+              <div class="jchat-msg">哈哈哈没错！冲就完事了 🚀</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ==================== OPINIONS ==================== -->
+<section class="opinions-section">
+  <div class="opinion-slide">
+    <div class="opinion-number">✦</div>
+    <p class="opinion-text">一切困难<br>都是纸老虎</p>
+    <span class="opinion-deco">— 张琳</span>
+  </div>
+</section>
+
+<!-- ==================== PORTFOLIO ==================== -->
+<section class="portfolio">
+  <div class="portfolio-inner">
+    <h2 class="portfolio-headline fade-up">作品集 · Portfolio</h2>
+    <p class="portfolio-sub fade-up">分类展示 · 点击查看详情</p>
+
+    <!-- 🚀 项目 -->
+    <div class="portfolio-category fade-up">
+      <div class="portfolio-cat-title">🚀 项目</div>
+      <div class="portfolio-card-row">
+
+        <a href="works/xiaohongshu.html" class="portfolio-card portfolio-card--yellow is-real">
+          <div class="portfolio-card-bg-text">AI</div>
+          <div class="portfolio-card-content">
+            <div class="portfolio-card-emoji">📕</div>
+            <h3 class="portfolio-card-title">AI 教育内容产品化</h3>
+            <p class="portfolio-card-desc">NotebookLM + 内容产品化，30 天卖出 285 单</p>
+            <span class="portfolio-card-tag">小红书 · AI 教育</span>
+          </div>
+        </a>
+
+        <a href="works/muse.html" class="portfolio-card portfolio-card--blue is-real">
+          <div class="portfolio-card-bg-text">AI</div>
+          <div class="portfolio-card-content">
+            <div class="portfolio-card-emoji">💡</div>
+            <h3 class="portfolio-card-title">Muse · 灵感收藏</h3>
+            <p class="portfolio-card-desc">AI 协作，设计师独立从 0 到 1 的灵感管理工具</p>
+            <span class="portfolio-card-tag">PWA · AI 协作 · 个人项目</span>
+          </div>
+        </a>
+
+        <a href="works/power-station.html" class="portfolio-card portfolio-card--yellow is-real">
+          <div class="portfolio-card-bg-text">AI</div>
+          <div class="portfolio-card-content">
+            <div class="portfolio-card-emoji">🔋</div>
+            <h3 class="portfolio-card-title">小型移动智慧储能电源</h3>
+            <p class="portfolio-card-desc">产学研公司项目 · AI + Rhino 双工具流，重塑工业产品美学</p>
+            <span class="portfolio-card-tag">AI 辅助 · 工业设计 · Rhino</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- 💻 UI 设计 -->
+    <div class="portfolio-category fade-up">
+      <div class="portfolio-cat-title">💻 UI 设计</div>
+      <div class="portfolio-card-row">
+
+        <a href="works/cognitive-system.html" class="portfolio-card portfolio-card--blue is-real">
+          <div class="portfolio-card-bg-text">B</div>
+          <div class="portfolio-card-content">
+            <div class="portfolio-card-emoji">🧠</div>
+            <h3 class="portfolio-card-title">老年数字化认知评估训练系统</h3>
+            <p class="portfolio-card-desc">B 端医疗 UI，8 大认知模块 + 眼动追踪硬件一体化设计</p>
+            <span class="portfolio-card-tag">UI 设计 · B 端医疗</span>
+          </div>
+        </a>
+
+        <a href="works/baiyangdian.html" class="portfolio-card portfolio-card--yellow is-real">
+          <div class="portfolio-card-bg-text">02</div>
+          <div class="portfolio-card-content">
+            <div class="portfolio-card-emoji">🌿</div>
+            <h3 class="portfolio-card-title">白洋淀旅游服务系统</h3>
+            <p class="portfolio-card-desc">基于服务设计方法的白洋淀景区旅游体验系统化设计</p>
+            <span class="portfolio-card-tag">UI 设计 · 服务设计</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- 🎨 产品设计 -->
+    <div class="portfolio-category fade-up">
+      <div class="portfolio-cat-title">🎨 产品设计</div>
+      <div class="portfolio-card-row">
+
+        <a href="works/product-design.html" class="portfolio-card portfolio-card--blue is-real">
+          <div class="portfolio-card-bg-text">PD</div>
+          <div class="portfolio-card-content">
+            <div class="portfolio-card-emoji">🎨</div>
+            <h3 class="portfolio-card-title">产品设计作品集</h3>
+            <p class="portfolio-card-desc">本科期间产品设计专业核心作品合集，含照片放映机、儿童酵素机等</p>
+            <span class="portfolio-card-tag">产品设计 · 本科作品集</span>
+          </div>
+        </a>
+
+        <a href="works/evtol.html" class="portfolio-card portfolio-card--yellow is-real">
+          <div class="portfolio-card-bg-text">02</div>
+          <div class="portfolio-card-content">
+            <div class="portfolio-card-emoji">✈️</div>
+            <h3 class="portfolio-card-title">海陆空三栖飞行器</h3>
+            <p class="portfolio-card-desc">eVTOL 概念设计，基于"十四五"低空经济战略的城市交通解决方案</p>
+            <span class="portfolio-card-tag">概念设计 · 完整调研</span>
+          </div>
+        </a>
+
+        <a href="works/cold-mask.html" class="portfolio-card portfolio-card--blue is-real">
+          <div class="portfolio-card-bg-text">03</div>
+          <div class="portfolio-card-content">
+            <div class="portfolio-card-emoji">😷</div>
+            <h3 class="portfolio-card-title">防寒面罩</h3>
+            <p class="portfolio-card-desc">基于 TRIZ 创新方法与 ZMET-SEM 用户研究的系统化设计</p>
+            <span class="portfolio-card-tag">产品设计 · TRIZ</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="contact">
+  <div class="contact-inner">
+    <h2 class="contact-headline fade-up">Say Hi</h2>
+    <p class="contact-sub fade-up">一起聊聊AI产品吧 🚀</p>
+    <div class="contact-links fade-up">
+      <span class="contact-link" id="email-copy" style="cursor:pointer;" onclick="navigator.clipboard.writeText('2660334476@qq.com').then(function(){var t=this;this.textContent='📋 已复制 2660334476@qq.com';setTimeout(function(){document.getElementById('email-copy').textContent='📮 2660334476@qq.com'},2000)}.bind(this))">📮 2660334476@qq.com</span>
+      <a href="https://www.xiaohongshu.com/user/profile/62738b290000000021029b58" target="_blank" rel="noopener" class="contact-link">📕 小红书 · 点击访问</a>
+    </div>
+    <p class="contact-quote fade-up">"一切困难都是纸老虎。"<br>— 张琳</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 张琳 · Built with AI & attitude</p>
+</footer>
+
+<script>
+/* ============ TERMINAL TYPEWRITER ============ */
+(function() {
+  const body = document.getElementById('terminalBody');
+  
+  // Define terminal lines: { type: 'cmd'|'output'|'blank', text, html }
+  const lines = [
+    { type: 'cmd',    text: '$ whoami' },
+    { type: 'output', html: '<span class="output">张琳</span>' },
+    { type: 'blank' },
+    { type: 'cmd',    text: '$ cat about.md' },
+    { type: 'output', html: '<span class="output">设计师背景 × AI 协作 × 数据驱动的 AI 产品经理</span>' },
+    { type: 'output', html: '<span class="output">独立从 0 到 1 跑通产品闭环 · 30 天 22.6 万曝光</span>' },
+    { type: 'output', html: '<span class="output">金芦苇工业设计奖 · 专项赛获奖者</span>' },
+    { type: 'output', html: '<span class="link">💕 一切困难都是纸老虎</span>' },
+    { type: 'blank' },
+    { type: 'cmd',    text: '$ echo "用产品思维让AI真正落地"' },
+    { type: 'output', html: '<span class="highlight">✨</span>' },
+  ];
+
+  // Create all line elements
+  const lineEls = [];
+  lines.forEach(line => {
+    const div = document.createElement('div');
+    div.className = 'terminal-line';
+    if (line.type === 'blank') {
+      div.innerHTML = '&nbsp;';
+    }
+    lineEls.push({ el: div, data: line });
+    body.appendChild(div);
+  });
+
+  // Add cursor line
+  const cursorLine = document.createElement('div');
+  cursorLine.className = 'terminal-line visible';
+  cursorLine.innerHTML = '<span class="terminal-cursor"></span>';
+  cursorLine.style.opacity = '0';
+  body.appendChild(cursorLine);
+
+  // Typewriter engine
+  let lineIdx = 0;
+
+  function typeNextLine() {
+    if (lineIdx >= lineEls.length) {
+      // Done — show cursor
+      cursorLine.style.opacity = '1';
+      return;
+    }
+
+    const { el, data } = lineEls[lineIdx];
+    el.classList.add('visible');
+    lineIdx++;
+
+    if (data.type === 'blank') {
+      setTimeout(typeNextLine, 150);
+      return;
+    }
+
+    if (data.type === 'cmd') {
+      // Type command character by character (fast)
+      typeText(el, data.text, 'cmd', 45, () => {
+        setTimeout(typeNextLine, 300);
+      });
+    } else {
+      // Output — type slightly slower with > prefix
+      const prefix = '<span class="cmd">&gt; </span>';
+      el.innerHTML = prefix;
+      // Slightly delay then reveal output
+      setTimeout(() => {
+        el.innerHTML = prefix + data.html;
+        setTimeout(typeNextLine, 200);
+      }, 120);
+    }
+  }
+
+  function typeText(el, text, className, speed, callback) {
+    // Parse: $ prefix in blue, rest in gray
+    const parts = text.match(/^(\$ )(.*)/);
+    let charIdx = 0;
+
+    if (parts) {
+      el.innerHTML = '<span class="cmd">$ </span>';
+      const restText = parts[2];
+      charIdx = 0;
+
+      function typeChar() {
+        if (charIdx < restText.length) {
+          el.innerHTML = '<span class="cmd">$ </span><span class="cmd-text">' + restText.substring(0, charIdx + 1) + '</span>';
+          charIdx++;
+          setTimeout(typeChar, speed + Math.random() * 30);
+        } else {
+          if (callback) callback();
+        }
+      }
+      typeChar();
+    } else {
+      el.textContent = '';
+      function typeChar() {
+        if (charIdx < text.length) {
+          el.textContent += text[charIdx];
+          charIdx++;
+          setTimeout(typeChar, speed);
+        } else {
+          if (callback) callback();
+        }
+      }
+      typeChar();
+    }
+  }
+
+  // Start after short delay
+  setTimeout(typeNextLine, 600);
+})();
+
+/* ============ ABOUT CHAT — INTERSECTION TRIGGER ============ */
+(function() {
+  const aboutSection = document.getElementById('aboutSection');
+  if (!aboutSection) return;
+
+  let triggered = false;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !triggered) {
+        triggered = true;
+        // Bubbles already have animation-delay set in CSS, we just need to trigger them
+        const bubbles = aboutSection.querySelectorAll('.chat-bubble');
+        bubbles.forEach(b => {
+          b.style.animationPlayState = 'running';
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  // Initially pause all bubble animations
+  const bubbles = aboutSection.querySelectorAll('.chat-bubble');
+  bubbles.forEach(b => {
+    b.style.animationPlayState = 'paused';
+  });
+
+  observer.observe(aboutSection);
+})();
+
+/* ============ INTERSECTION OBSERVER ============ */
+(function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.fade-up, .tl-item, .opinion-text').forEach(el => {
+    observer.observe(el);
+  });
+})();
+
+/* ============ MOUSE FOLLOW CURSOR GLOW ============ */
+(function() {
+  const glow = document.getElementById('cursorGlow');
+  let mx = 0, my = 0, gx = 0, gy = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+  });
+
+  function animate() {
+    gx += (mx - gx) * 0.08;
+    gy += (my - gy) * 0.08;
+    glow.style.left = gx + 'px';
+    glow.style.top = gy + 'px';
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ============ CARD TILT (MOUSE FOLLOW) ============ */
+(function() {
+  document.querySelectorAll('[data-tilt]').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(800px) rotateY(0) rotateX(0) translateY(0)';
+    });
+  });
+})();
+
+/* ============ PARALLAX ON SCROLL (lightweight) ============ */
+(function() {
+  const terminalWin = document.querySelector('.terminal-window');
+  if (!terminalWin) return;
+
+  window.addEventListener('scroll', () => {
+    const st = window.pageYOffset;
+    if (st < window.innerHeight) {
+      const ratio = st / window.innerHeight;
+      terminalWin.style.transform = `translateY(${st * 0.15}px)`;
+      terminalWin.style.opacity = 1 - ratio * 0.6;
+    }
+  }, { passive: true });
+})();
+</script>
+<script>
+(function(){
+  var loader = document.getElementById("page-loader");
+  var slowMsg = document.getElementById("loader-slow-msg");
+  var done = false;
+  window.addEventListener("load", function(){
+    if(done) return;
+    done = true;
+    loader.classList.add("loaded");
+  });
+  setTimeout(function(){
+    if(!done) slowMsg.classList.add("show");
+  }, 5000);
+  setTimeout(function(){
+    if(!done) slowMsg.textContent = "加载时间较长，建议刷新重试";
+  }, 30000);
+})();
+</script>
+
+</body>
+</html>
